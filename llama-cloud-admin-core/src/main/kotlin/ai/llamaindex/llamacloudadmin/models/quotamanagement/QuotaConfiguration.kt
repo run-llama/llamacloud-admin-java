@@ -772,9 +772,6 @@ private constructor(
 
             @JvmField val ALLOW_PAY_AS_YOU_GO = of("allow_pay_as_you_go")
 
-            @JvmField
-            val LIMIT_AGENT_CODER_DAILY_USAGE_USD = of("limit_agent_coder_daily_usage_usd")
-
             @JvmField val LIMIT_AGENT_DEPLOYMENTS = of("limit_agent_deployments")
 
             @JvmField val LIMIT_BATCH_FILES = of("limit_batch_files")
@@ -945,7 +942,6 @@ private constructor(
         /** An enum containing [ConfigurationType]'s known values. */
         enum class Known {
             ALLOW_PAY_AS_YOU_GO,
-            LIMIT_AGENT_CODER_DAILY_USAGE_USD,
             LIMIT_AGENT_DEPLOYMENTS,
             LIMIT_BATCH_FILES,
             LIMIT_CLASSIFY_INPUT_TOKENS,
@@ -1022,7 +1018,6 @@ private constructor(
          */
         enum class Value {
             ALLOW_PAY_AS_YOU_GO,
-            LIMIT_AGENT_CODER_DAILY_USAGE_USD,
             LIMIT_AGENT_DEPLOYMENTS,
             LIMIT_BATCH_FILES,
             LIMIT_CLASSIFY_INPUT_TOKENS,
@@ -1103,7 +1098,6 @@ private constructor(
         fun value(): Value =
             when (this) {
                 ALLOW_PAY_AS_YOU_GO -> Value.ALLOW_PAY_AS_YOU_GO
-                LIMIT_AGENT_CODER_DAILY_USAGE_USD -> Value.LIMIT_AGENT_CODER_DAILY_USAGE_USD
                 LIMIT_AGENT_DEPLOYMENTS -> Value.LIMIT_AGENT_DEPLOYMENTS
                 LIMIT_BATCH_FILES -> Value.LIMIT_BATCH_FILES
                 LIMIT_CLASSIFY_INPUT_TOKENS -> Value.LIMIT_CLASSIFY_INPUT_TOKENS
@@ -1196,7 +1190,6 @@ private constructor(
         fun known(): Known =
             when (this) {
                 ALLOW_PAY_AS_YOU_GO -> Known.ALLOW_PAY_AS_YOU_GO
-                LIMIT_AGENT_CODER_DAILY_USAGE_USD -> Known.LIMIT_AGENT_CODER_DAILY_USAGE_USD
                 LIMIT_AGENT_DEPLOYMENTS -> Known.LIMIT_AGENT_DEPLOYMENTS
                 LIMIT_BATCH_FILES -> Known.LIMIT_BATCH_FILES
                 LIMIT_CLASSIFY_INPUT_TOKENS -> Known.LIMIT_CLASSIFY_INPUT_TOKENS
