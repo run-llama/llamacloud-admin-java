@@ -12,7 +12,15 @@ import java.util.Objects
 import java.util.Optional
 import kotlin.jvm.optionals.getOrNull
 
-/** Add a user to a project. */
+/**
+ * Add a user to a project.
+ *
+ * Deprecated: grant the member a project role with `POST
+ * /api/v2/organizations/{organization_id}/grants`, which takes the role explicitly. It returns 409
+ * when they already hold a role on the project (change that grant with `PUT …/grants/{grant_id}`),
+ * 404 for someone not yet in the organization (add them first), and 400 for your own access.
+ */
+@Deprecated("deprecated")
 class UserAddToProjectParams
 private constructor(
     private val organizationId: String,

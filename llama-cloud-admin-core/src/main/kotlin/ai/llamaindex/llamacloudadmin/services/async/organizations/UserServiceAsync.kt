@@ -82,7 +82,16 @@ interface UserServiceAsync {
         requestOptions: RequestOptions = RequestOptions.none(),
     ): CompletableFuture<List<OrganizationMember>>
 
-    /** Add a user to a project. */
+    /**
+     * Add a user to a project.
+     *
+     * Deprecated: grant the member a project role with `POST
+     * /api/v2/organizations/{organization_id}/grants`, which takes the role explicitly. It returns
+     * 409 when they already hold a role on the project (change that grant with `PUT
+     * …/grants/{grant_id}`), 404 for someone not yet in the organization (add them first), and 400
+     * for your own access.
+     */
+    @Deprecated("deprecated")
     fun addToProject(
         userId: String,
         params: UserAddToProjectParams,
@@ -90,6 +99,7 @@ interface UserServiceAsync {
         addToProject(userId, params, RequestOptions.none())
 
     /** @see addToProject */
+    @Deprecated("deprecated")
     fun addToProject(
         userId: String,
         params: UserAddToProjectParams,
@@ -98,16 +108,28 @@ interface UserServiceAsync {
         addToProject(params.toBuilder().userId(userId).build(), requestOptions)
 
     /** @see addToProject */
+    @Deprecated("deprecated")
     fun addToProject(params: UserAddToProjectParams): CompletableFuture<UserAddToProjectResponse> =
         addToProject(params, RequestOptions.none())
 
     /** @see addToProject */
+    @Deprecated("deprecated")
     fun addToProject(
         params: UserAddToProjectParams,
         requestOptions: RequestOptions = RequestOptions.none(),
     ): CompletableFuture<UserAddToProjectResponse>
 
-    /** Assign a role to a user in an organization, optionally limited to some of its projects. */
+    /**
+     * Assign a role to a user in an organization, optionally limited to some of its projects.
+     *
+     * Deprecated: to change one role, use `PUT
+     * /api/v2/organizations/{organization_id}/grants/{grant_id}` (or `POST …/grants` on a scope
+     * where they hold no role). To set everything a member holds, use `PUT
+     * …/users/{user_id}/access`, which replaces their project roles too, where this route with no
+     * `project_ids` kept them. Both take only `admin` and `viewer_v2`, and return 404 for someone
+     * with no access to the organization yet (add them first).
+     */
+    @Deprecated("deprecated")
     fun assignRole(
         pathOrganizationId: String,
         params: UserAssignRoleParams,
@@ -115,6 +137,7 @@ interface UserServiceAsync {
         assignRole(pathOrganizationId, params, RequestOptions.none())
 
     /** @see assignRole */
+    @Deprecated("deprecated")
     fun assignRole(
         pathOrganizationId: String,
         params: UserAssignRoleParams,
@@ -126,10 +149,12 @@ interface UserServiceAsync {
         )
 
     /** @see assignRole */
+    @Deprecated("deprecated")
     fun assignRole(params: UserAssignRoleParams): CompletableFuture<UserOrganizationRole> =
         assignRole(params, RequestOptions.none())
 
     /** @see assignRole */
+    @Deprecated("deprecated")
     fun assignRole(
         params: UserAssignRoleParams,
         requestOptions: RequestOptions = RequestOptions.none(),
@@ -219,7 +244,15 @@ interface UserServiceAsync {
         requestOptions: RequestOptions = RequestOptions.none(),
     ): CompletableFuture<List<UserListProjectsResponse>>
 
-    /** Remove a user from a project. */
+    /**
+     * Remove a user from a project.
+     *
+     * Deprecated: find the member's grant on the project with `GET
+     * /api/v2/organizations/{organization_id}/grants?user_id=…&project_id=…`, then `DELETE
+     * …/grants/{grant_id}`. Deleting a member's last grant returns 409 (remove the member instead),
+     * and your own grant returns 400.
+     */
+    @Deprecated("deprecated")
     fun removeFromProject(
         projectId: String,
         params: UserRemoveFromProjectParams,
@@ -227,6 +260,7 @@ interface UserServiceAsync {
         removeFromProject(projectId, params, RequestOptions.none())
 
     /** @see removeFromProject */
+    @Deprecated("deprecated")
     fun removeFromProject(
         projectId: String,
         params: UserRemoveFromProjectParams,
@@ -235,12 +269,14 @@ interface UserServiceAsync {
         removeFromProject(params.toBuilder().projectId(projectId).build(), requestOptions)
 
     /** @see removeFromProject */
+    @Deprecated("deprecated")
     fun removeFromProject(
         params: UserRemoveFromProjectParams
     ): CompletableFuture<UserRemoveFromProjectResponse> =
         removeFromProject(params, RequestOptions.none())
 
     /** @see removeFromProject */
+    @Deprecated("deprecated")
     fun removeFromProject(
         params: UserRemoveFromProjectParams,
         requestOptions: RequestOptions = RequestOptions.none(),
@@ -319,6 +355,7 @@ interface UserServiceAsync {
          * /api/v1/organizations/{organization_id}/users/{user_id}/projects`, but is otherwise the
          * same as [UserServiceAsync.addToProject].
          */
+        @Deprecated("deprecated")
         fun addToProject(
             userId: String,
             params: UserAddToProjectParams,
@@ -326,6 +363,7 @@ interface UserServiceAsync {
             addToProject(userId, params, RequestOptions.none())
 
         /** @see addToProject */
+        @Deprecated("deprecated")
         fun addToProject(
             userId: String,
             params: UserAddToProjectParams,
@@ -334,12 +372,14 @@ interface UserServiceAsync {
             addToProject(params.toBuilder().userId(userId).build(), requestOptions)
 
         /** @see addToProject */
+        @Deprecated("deprecated")
         fun addToProject(
             params: UserAddToProjectParams
         ): CompletableFuture<HttpResponseFor<UserAddToProjectResponse>> =
             addToProject(params, RequestOptions.none())
 
         /** @see addToProject */
+        @Deprecated("deprecated")
         fun addToProject(
             params: UserAddToProjectParams,
             requestOptions: RequestOptions = RequestOptions.none(),
@@ -350,6 +390,7 @@ interface UserServiceAsync {
          * /api/v1/organizations/{organization_id}/users/roles`, but is otherwise the same as
          * [UserServiceAsync.assignRole].
          */
+        @Deprecated("deprecated")
         fun assignRole(
             pathOrganizationId: String,
             params: UserAssignRoleParams,
@@ -357,6 +398,7 @@ interface UserServiceAsync {
             assignRole(pathOrganizationId, params, RequestOptions.none())
 
         /** @see assignRole */
+        @Deprecated("deprecated")
         fun assignRole(
             pathOrganizationId: String,
             params: UserAssignRoleParams,
@@ -368,12 +410,14 @@ interface UserServiceAsync {
             )
 
         /** @see assignRole */
+        @Deprecated("deprecated")
         fun assignRole(
             params: UserAssignRoleParams
         ): CompletableFuture<HttpResponseFor<UserOrganizationRole>> =
             assignRole(params, RequestOptions.none())
 
         /** @see assignRole */
+        @Deprecated("deprecated")
         fun assignRole(
             params: UserAssignRoleParams,
             requestOptions: RequestOptions = RequestOptions.none(),
@@ -468,6 +512,7 @@ interface UserServiceAsync {
          * /api/v1/organizations/{organization_id}/users/{user_id}/projects/{project_id}`, but is
          * otherwise the same as [UserServiceAsync.removeFromProject].
          */
+        @Deprecated("deprecated")
         fun removeFromProject(
             projectId: String,
             params: UserRemoveFromProjectParams,
@@ -475,6 +520,7 @@ interface UserServiceAsync {
             removeFromProject(projectId, params, RequestOptions.none())
 
         /** @see removeFromProject */
+        @Deprecated("deprecated")
         fun removeFromProject(
             projectId: String,
             params: UserRemoveFromProjectParams,
@@ -483,12 +529,14 @@ interface UserServiceAsync {
             removeFromProject(params.toBuilder().projectId(projectId).build(), requestOptions)
 
         /** @see removeFromProject */
+        @Deprecated("deprecated")
         fun removeFromProject(
             params: UserRemoveFromProjectParams
         ): CompletableFuture<HttpResponseFor<UserRemoveFromProjectResponse>> =
             removeFromProject(params, RequestOptions.none())
 
         /** @see removeFromProject */
+        @Deprecated("deprecated")
         fun removeFromProject(
             params: UserRemoveFromProjectParams,
             requestOptions: RequestOptions = RequestOptions.none(),
