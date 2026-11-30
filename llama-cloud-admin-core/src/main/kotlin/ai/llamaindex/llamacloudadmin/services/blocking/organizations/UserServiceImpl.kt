@@ -55,6 +55,7 @@ class UserServiceImpl internal constructor(private val clientOptions: ClientOpti
         // put /api/v1/organizations/{organization_id}/users
         withRawResponse().add(params, requestOptions).parse()
 
+    @Deprecated("deprecated")
     override fun addToProject(
         params: UserAddToProjectParams,
         requestOptions: RequestOptions,
@@ -62,6 +63,7 @@ class UserServiceImpl internal constructor(private val clientOptions: ClientOpti
         // put /api/v1/organizations/{organization_id}/users/{user_id}/projects
         withRawResponse().addToProject(params, requestOptions).parse()
 
+    @Deprecated("deprecated")
     override fun assignRole(
         params: UserAssignRoleParams,
         requestOptions: RequestOptions,
@@ -85,6 +87,7 @@ class UserServiceImpl internal constructor(private val clientOptions: ClientOpti
         // get /api/v1/organizations/{organization_id}/users/{user_id}/projects
         withRawResponse().listProjects(params, requestOptions).parse()
 
+    @Deprecated("deprecated")
     override fun removeFromProject(
         params: UserRemoveFromProjectParams,
         requestOptions: RequestOptions,
@@ -170,6 +173,7 @@ class UserServiceImpl internal constructor(private val clientOptions: ClientOpti
         private val addToProjectHandler: Handler<UserAddToProjectResponse> =
             jsonHandler<UserAddToProjectResponse>(clientOptions.jsonMapper)
 
+        @Deprecated("deprecated")
         override fun addToProject(
             params: UserAddToProjectParams,
             requestOptions: RequestOptions,
@@ -209,6 +213,7 @@ class UserServiceImpl internal constructor(private val clientOptions: ClientOpti
         private val assignRoleHandler: Handler<UserOrganizationRole> =
             jsonHandler<UserOrganizationRole>(clientOptions.jsonMapper)
 
+        @Deprecated("deprecated")
         override fun assignRole(
             params: UserAssignRoleParams,
             requestOptions: RequestOptions,
@@ -317,6 +322,7 @@ class UserServiceImpl internal constructor(private val clientOptions: ClientOpti
         private val removeFromProjectHandler: Handler<UserRemoveFromProjectResponse> =
             jsonHandler<UserRemoveFromProjectResponse>(clientOptions.jsonMapper)
 
+        @Deprecated("deprecated")
         override fun removeFromProject(
             params: UserRemoveFromProjectParams,
             requestOptions: RequestOptions,

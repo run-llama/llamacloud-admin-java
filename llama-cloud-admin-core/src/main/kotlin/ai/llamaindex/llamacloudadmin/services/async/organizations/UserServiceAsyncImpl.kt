@@ -59,6 +59,7 @@ class UserServiceAsyncImpl internal constructor(private val clientOptions: Clien
         // put /api/v1/organizations/{organization_id}/users
         withRawResponse().add(params, requestOptions).thenApply { it.parse() }
 
+    @Deprecated("deprecated")
     override fun addToProject(
         params: UserAddToProjectParams,
         requestOptions: RequestOptions,
@@ -66,6 +67,7 @@ class UserServiceAsyncImpl internal constructor(private val clientOptions: Clien
         // put /api/v1/organizations/{organization_id}/users/{user_id}/projects
         withRawResponse().addToProject(params, requestOptions).thenApply { it.parse() }
 
+    @Deprecated("deprecated")
     override fun assignRole(
         params: UserAssignRoleParams,
         requestOptions: RequestOptions,
@@ -89,6 +91,7 @@ class UserServiceAsyncImpl internal constructor(private val clientOptions: Clien
         // get /api/v1/organizations/{organization_id}/users/{user_id}/projects
         withRawResponse().listProjects(params, requestOptions).thenApply { it.parse() }
 
+    @Deprecated("deprecated")
     override fun removeFromProject(
         params: UserRemoveFromProjectParams,
         requestOptions: RequestOptions,
@@ -180,6 +183,7 @@ class UserServiceAsyncImpl internal constructor(private val clientOptions: Clien
         private val addToProjectHandler: Handler<UserAddToProjectResponse> =
             jsonHandler<UserAddToProjectResponse>(clientOptions.jsonMapper)
 
+        @Deprecated("deprecated")
         override fun addToProject(
             params: UserAddToProjectParams,
             requestOptions: RequestOptions,
@@ -222,6 +226,7 @@ class UserServiceAsyncImpl internal constructor(private val clientOptions: Clien
         private val assignRoleHandler: Handler<UserOrganizationRole> =
             jsonHandler<UserOrganizationRole>(clientOptions.jsonMapper)
 
+        @Deprecated("deprecated")
         override fun assignRole(
             params: UserAssignRoleParams,
             requestOptions: RequestOptions,
@@ -339,6 +344,7 @@ class UserServiceAsyncImpl internal constructor(private val clientOptions: Clien
         private val removeFromProjectHandler: Handler<UserRemoveFromProjectResponse> =
             jsonHandler<UserRemoveFromProjectResponse>(clientOptions.jsonMapper)
 
+        @Deprecated("deprecated")
         override fun removeFromProject(
             params: UserRemoveFromProjectParams,
             requestOptions: RequestOptions,
