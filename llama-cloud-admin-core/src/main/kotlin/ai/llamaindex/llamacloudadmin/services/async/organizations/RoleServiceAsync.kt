@@ -24,11 +24,18 @@ interface RoleServiceAsync {
      */
     fun withOptions(modifier: Consumer<ClientOptions.Builder>): RoleServiceAsync
 
-    /** List all roles in an organization. */
+    /**
+     * List all roles in an organization.
+     *
+     * Deprecated: use `GET /api/v2/roles`, which names each role per scope with its permissions.
+     * Grants take role names, so no role id is needed.
+     */
+    @Deprecated("deprecated")
     fun list(organizationId: String): CompletableFuture<List<Role>> =
         list(organizationId, RoleListParams.none())
 
     /** @see list */
+    @Deprecated("deprecated")
     fun list(
         organizationId: String,
         params: RoleListParams = RoleListParams.none(),
@@ -37,22 +44,26 @@ interface RoleServiceAsync {
         list(params.toBuilder().organizationId(organizationId).build(), requestOptions)
 
     /** @see list */
+    @Deprecated("deprecated")
     fun list(
         organizationId: String,
         params: RoleListParams = RoleListParams.none(),
     ): CompletableFuture<List<Role>> = list(organizationId, params, RequestOptions.none())
 
     /** @see list */
+    @Deprecated("deprecated")
     fun list(
         params: RoleListParams,
         requestOptions: RequestOptions = RequestOptions.none(),
     ): CompletableFuture<List<Role>>
 
     /** @see list */
+    @Deprecated("deprecated")
     fun list(params: RoleListParams): CompletableFuture<List<Role>> =
         list(params, RequestOptions.none())
 
     /** @see list */
+    @Deprecated("deprecated")
     fun list(
         organizationId: String,
         requestOptions: RequestOptions,
@@ -72,10 +83,12 @@ interface RoleServiceAsync {
          * Returns a raw HTTP response for `get /api/v1/organizations/{organization_id}/roles`, but
          * is otherwise the same as [RoleServiceAsync.list].
          */
+        @Deprecated("deprecated")
         fun list(organizationId: String): CompletableFuture<HttpResponseFor<List<Role>>> =
             list(organizationId, RoleListParams.none())
 
         /** @see list */
+        @Deprecated("deprecated")
         fun list(
             organizationId: String,
             params: RoleListParams = RoleListParams.none(),
@@ -84,6 +97,7 @@ interface RoleServiceAsync {
             list(params.toBuilder().organizationId(organizationId).build(), requestOptions)
 
         /** @see list */
+        @Deprecated("deprecated")
         fun list(
             organizationId: String,
             params: RoleListParams = RoleListParams.none(),
@@ -91,16 +105,19 @@ interface RoleServiceAsync {
             list(organizationId, params, RequestOptions.none())
 
         /** @see list */
+        @Deprecated("deprecated")
         fun list(
             params: RoleListParams,
             requestOptions: RequestOptions = RequestOptions.none(),
         ): CompletableFuture<HttpResponseFor<List<Role>>>
 
         /** @see list */
+        @Deprecated("deprecated")
         fun list(params: RoleListParams): CompletableFuture<HttpResponseFor<List<Role>>> =
             list(params, RequestOptions.none())
 
         /** @see list */
+        @Deprecated("deprecated")
         fun list(
             organizationId: String,
             requestOptions: RequestOptions,

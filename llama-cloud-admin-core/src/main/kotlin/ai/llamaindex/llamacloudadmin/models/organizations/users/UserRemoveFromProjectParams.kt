@@ -12,7 +12,15 @@ import java.util.Objects
 import java.util.Optional
 import kotlin.jvm.optionals.getOrNull
 
-/** Remove a user from a project. */
+/**
+ * Remove a user from a project.
+ *
+ * Deprecated: find the member's grant on the project with `GET
+ * /api/v2/organizations/{organization_id}/grants?user_id=…&project_id=…`, then `DELETE
+ * …/grants/{grant_id}`. Deleting a member's last grant returns 409 (remove the member instead), and
+ * your own grant returns 400.
+ */
+@Deprecated("deprecated")
 class UserRemoveFromProjectParams
 private constructor(
     private val organizationId: String,
