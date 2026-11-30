@@ -16,6 +16,8 @@ import ai.llamaindex.llamacloudadmin.services.blocking.ProjectService
 import ai.llamaindex.llamacloudadmin.services.blocking.ProjectServiceImpl
 import ai.llamaindex.llamacloudadmin.services.blocking.QuotaManagementService
 import ai.llamaindex.llamacloudadmin.services.blocking.QuotaManagementServiceImpl
+import ai.llamaindex.llamacloudadmin.services.blocking.RoleService
+import ai.llamaindex.llamacloudadmin.services.blocking.RoleServiceImpl
 import java.util.function.Consumer
 
 class LlamaCloudAdminClientImpl(private val clientOptions: ClientOptions) : LlamaCloudAdminClient {
@@ -41,6 +43,8 @@ class LlamaCloudAdminClientImpl(private val clientOptions: ClientOptions) : Llam
         OrganizationServiceImpl(clientOptionsWithUserAgent)
     }
 
+    private val roles: RoleService by lazy { RoleServiceImpl(clientOptionsWithUserAgent) }
+
     private val projects: ProjectService by lazy { ProjectServiceImpl(clientOptionsWithUserAgent) }
 
     private val invites: InviteService by lazy { InviteServiceImpl(clientOptionsWithUserAgent) }
@@ -62,6 +66,8 @@ class LlamaCloudAdminClientImpl(private val clientOptions: ClientOptions) : Llam
 
     override fun organizations(): OrganizationService = organizations
 
+    override fun roles(): RoleService = roles
+
     override fun projects(): ProjectService = projects
 
     override fun invites(): InviteService = invites
@@ -79,6 +85,10 @@ class LlamaCloudAdminClientImpl(private val clientOptions: ClientOptions) : Llam
 
         private val organizations: OrganizationService.WithRawResponse by lazy {
             OrganizationServiceImpl.WithRawResponseImpl(clientOptions)
+        }
+
+        private val roles: RoleService.WithRawResponse by lazy {
+            RoleServiceImpl.WithRawResponseImpl(clientOptions)
         }
 
         private val projects: ProjectService.WithRawResponse by lazy {
@@ -109,6 +119,8 @@ class LlamaCloudAdminClientImpl(private val clientOptions: ClientOptions) : Llam
             )
 
         override fun organizations(): OrganizationService.WithRawResponse = organizations
+
+        override fun roles(): RoleService.WithRawResponse = roles
 
         override fun projects(): ProjectService.WithRawResponse = projects
 

@@ -27,6 +27,8 @@ import ai.llamaindex.llamacloudadmin.models.organizations.OrganizationListPageRe
 import ai.llamaindex.llamacloudadmin.models.organizations.OrganizationListParams
 import ai.llamaindex.llamacloudadmin.models.organizations.OrganizationUpdateParams
 import ai.llamaindex.llamacloudadmin.models.organizations.UsageAndPlan
+import ai.llamaindex.llamacloudadmin.services.async.organizations.GrantServiceAsync
+import ai.llamaindex.llamacloudadmin.services.async.organizations.GrantServiceAsyncImpl
 import ai.llamaindex.llamacloudadmin.services.async.organizations.RoleServiceAsync
 import ai.llamaindex.llamacloudadmin.services.async.organizations.RoleServiceAsyncImpl
 import ai.llamaindex.llamacloudadmin.services.async.organizations.UserServiceAsync
@@ -46,6 +48,8 @@ class OrganizationServiceAsyncImpl internal constructor(private val clientOption
 
     private val roles: RoleServiceAsync by lazy { RoleServiceAsyncImpl(clientOptions) }
 
+    private val grants: GrantServiceAsync by lazy { GrantServiceAsyncImpl(clientOptions) }
+
     override fun withRawResponse(): OrganizationServiceAsync.WithRawResponse = withRawResponse
 
     override fun withOptions(modifier: Consumer<ClientOptions.Builder>): OrganizationServiceAsync =
@@ -54,6 +58,8 @@ class OrganizationServiceAsyncImpl internal constructor(private val clientOption
     override fun users(): UserServiceAsync = users
 
     override fun roles(): RoleServiceAsync = roles
+
+    override fun grants(): GrantServiceAsync = grants
 
     override fun create(
         params: OrganizationCreateParams,
@@ -111,6 +117,10 @@ class OrganizationServiceAsyncImpl internal constructor(private val clientOption
             RoleServiceAsyncImpl.WithRawResponseImpl(clientOptions)
         }
 
+        private val grants: GrantServiceAsync.WithRawResponse by lazy {
+            GrantServiceAsyncImpl.WithRawResponseImpl(clientOptions)
+        }
+
         override fun withOptions(
             modifier: Consumer<ClientOptions.Builder>
         ): OrganizationServiceAsync.WithRawResponse =
@@ -121,6 +131,8 @@ class OrganizationServiceAsyncImpl internal constructor(private val clientOption
         override fun users(): UserServiceAsync.WithRawResponse = users
 
         override fun roles(): RoleServiceAsync.WithRawResponse = roles
+
+        override fun grants(): GrantServiceAsync.WithRawResponse = grants
 
         private val createHandler: Handler<Organization> =
             jsonHandler<Organization>(clientOptions.jsonMapper)

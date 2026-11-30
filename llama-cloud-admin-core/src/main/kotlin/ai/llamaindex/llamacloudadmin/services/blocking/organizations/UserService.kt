@@ -8,6 +8,7 @@ import ai.llamaindex.llamacloudadmin.core.http.HttpResponse
 import ai.llamaindex.llamacloudadmin.core.http.HttpResponseFor
 import ai.llamaindex.llamacloudadmin.models.organizations.OrganizationMember
 import ai.llamaindex.llamacloudadmin.models.organizations.UserOrganizationRole
+import ai.llamaindex.llamacloudadmin.models.organizations.users.MemberAccess
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserAddParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserAddToProjectParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserAddToProjectResponse
@@ -18,6 +19,7 @@ import ai.llamaindex.llamacloudadmin.models.organizations.users.UserListProjects
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserListProjectsResponse
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserRemoveFromProjectParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserRemoveFromProjectResponse
+import ai.llamaindex.llamacloudadmin.models.organizations.users.UserSetAccessParams
 import com.google.errorprone.annotations.MustBeClosed
 import java.util.function.Consumer
 
@@ -196,7 +198,8 @@ interface UserService {
      * List all projects for a user in an organization.
      *
      * Deprecated: use `GET /api/v2/organizations/{organization_id}/users/{user_id}/projects`, which
-     * is paginated.
+     * is paginated, requires org admin and rejects project-scoped API keys, where this route admits
+     * any member. To list your own projects, use `GET /api/v2/projects`.
      */
     @Deprecated("deprecated")
     fun listProjects(
@@ -259,6 +262,31 @@ interface UserService {
         params: UserRemoveFromProjectParams,
         requestOptions: RequestOptions = RequestOptions.none(),
     ): UserRemoveFromProjectResponse
+
+    /**
+     * Set every role a member holds in the organization, replacing the ones they hold now.
+     *
+     * The changes apply together or not at all. Returns the member's grants afterwards.
+     */
+    fun setAccess(userId: String, params: UserSetAccessParams): MemberAccess =
+        setAccess(userId, params, RequestOptions.none())
+
+    /** @see setAccess */
+    fun setAccess(
+        userId: String,
+        params: UserSetAccessParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): MemberAccess = setAccess(params.toBuilder().userId(userId).build(), requestOptions)
+
+    /** @see setAccess */
+    fun setAccess(params: UserSetAccessParams): MemberAccess =
+        setAccess(params, RequestOptions.none())
+
+    /** @see setAccess */
+    fun setAccess(
+        params: UserSetAccessParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): MemberAccess
 
     /** A view of [UserService] that provides access to raw HTTP responses for each method. */
     interface WithRawResponse {
@@ -537,5 +565,35 @@ interface UserService {
             params: UserRemoveFromProjectParams,
             requestOptions: RequestOptions = RequestOptions.none(),
         ): HttpResponseFor<UserRemoveFromProjectResponse>
+
+        /**
+         * Returns a raw HTTP response for `put
+         * /api/v2/organizations/{organization_id}/users/{user_id}/access`, but is otherwise the
+         * same as [UserService.setAccess].
+         */
+        @MustBeClosed
+        fun setAccess(userId: String, params: UserSetAccessParams): HttpResponseFor<MemberAccess> =
+            setAccess(userId, params, RequestOptions.none())
+
+        /** @see setAccess */
+        @MustBeClosed
+        fun setAccess(
+            userId: String,
+            params: UserSetAccessParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): HttpResponseFor<MemberAccess> =
+            setAccess(params.toBuilder().userId(userId).build(), requestOptions)
+
+        /** @see setAccess */
+        @MustBeClosed
+        fun setAccess(params: UserSetAccessParams): HttpResponseFor<MemberAccess> =
+            setAccess(params, RequestOptions.none())
+
+        /** @see setAccess */
+        @MustBeClosed
+        fun setAccess(
+            params: UserSetAccessParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): HttpResponseFor<MemberAccess>
     }
 }
