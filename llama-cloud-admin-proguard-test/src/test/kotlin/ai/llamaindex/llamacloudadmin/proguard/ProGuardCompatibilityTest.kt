@@ -52,6 +52,7 @@ internal class ProGuardCompatibilityTest {
 
         assertThat(client).isNotNull()
         assertThat(client.organizations()).isNotNull()
+        assertThat(client.roles()).isNotNull()
         assertThat(client.projects()).isNotNull()
         assertThat(client.invites()).isNotNull()
         assertThat(client.apiKeys()).isNotNull()
