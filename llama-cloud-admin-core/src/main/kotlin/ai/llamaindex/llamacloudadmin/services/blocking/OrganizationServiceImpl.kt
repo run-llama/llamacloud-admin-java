@@ -27,6 +27,8 @@ import ai.llamaindex.llamacloudadmin.models.organizations.OrganizationListPageRe
 import ai.llamaindex.llamacloudadmin.models.organizations.OrganizationListParams
 import ai.llamaindex.llamacloudadmin.models.organizations.OrganizationUpdateParams
 import ai.llamaindex.llamacloudadmin.models.organizations.UsageAndPlan
+import ai.llamaindex.llamacloudadmin.services.blocking.organizations.GrantService
+import ai.llamaindex.llamacloudadmin.services.blocking.organizations.GrantServiceImpl
 import ai.llamaindex.llamacloudadmin.services.blocking.organizations.RoleService
 import ai.llamaindex.llamacloudadmin.services.blocking.organizations.RoleServiceImpl
 import ai.llamaindex.llamacloudadmin.services.blocking.organizations.UserService
@@ -45,6 +47,8 @@ class OrganizationServiceImpl internal constructor(private val clientOptions: Cl
 
     private val roles: RoleService by lazy { RoleServiceImpl(clientOptions) }
 
+    private val grants: GrantService by lazy { GrantServiceImpl(clientOptions) }
+
     override fun withRawResponse(): OrganizationService.WithRawResponse = withRawResponse
 
     override fun withOptions(modifier: Consumer<ClientOptions.Builder>): OrganizationService =
@@ -53,6 +57,8 @@ class OrganizationServiceImpl internal constructor(private val clientOptions: Cl
     override fun users(): UserService = users
 
     override fun roles(): RoleService = roles
+
+    override fun grants(): GrantService = grants
 
     override fun create(
         params: OrganizationCreateParams,
@@ -105,6 +111,10 @@ class OrganizationServiceImpl internal constructor(private val clientOptions: Cl
             RoleServiceImpl.WithRawResponseImpl(clientOptions)
         }
 
+        private val grants: GrantService.WithRawResponse by lazy {
+            GrantServiceImpl.WithRawResponseImpl(clientOptions)
+        }
+
         override fun withOptions(
             modifier: Consumer<ClientOptions.Builder>
         ): OrganizationService.WithRawResponse =
@@ -115,6 +125,8 @@ class OrganizationServiceImpl internal constructor(private val clientOptions: Cl
         override fun users(): UserService.WithRawResponse = users
 
         override fun roles(): RoleService.WithRawResponse = roles
+
+        override fun grants(): GrantService.WithRawResponse = grants
 
         private val createHandler: Handler<Organization> =
             jsonHandler<Organization>(clientOptions.jsonMapper)

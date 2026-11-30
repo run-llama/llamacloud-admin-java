@@ -9,6 +9,7 @@ import ai.llamaindex.llamacloudadmin.models.organizations.users.UserAssignRolePa
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserDeleteParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserListProjectsParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserRemoveFromProjectParams
+import ai.llamaindex.llamacloudadmin.models.organizations.users.UserSetAccessParams
 import org.junit.jupiter.api.Disabled
 import org.junit.jupiter.api.Test
 
@@ -141,6 +142,31 @@ internal class UserServiceAsyncTest {
                     .organizationId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                     .userId("user_id")
                     .projectId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                    .build()
+            )
+
+        val response = responseFuture.get()
+        response.validate()
+    }
+
+    @Disabled("Mock server tests are disabled")
+    @Test
+    fun setAccess() {
+        val client = LlamaCloudAdminOkHttpClientAsync.builder().apiKey("My API Key").build()
+        val userServiceAsync = client.organizations().users()
+
+        val responseFuture =
+            userServiceAsync.setAccess(
+                UserSetAccessParams.builder()
+                    .organizationId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                    .userId("user_id")
+                    .organizationRole(UserSetAccessParams.OrganizationRole.VIEWER_V2)
+                    .addProjectRole(
+                        UserSetAccessParams.ProjectRole.builder()
+                            .projectId("9b1f2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d")
+                            .role(UserSetAccessParams.ProjectRole.Role.ADMIN)
+                            .build()
+                    )
                     .build()
             )
 
