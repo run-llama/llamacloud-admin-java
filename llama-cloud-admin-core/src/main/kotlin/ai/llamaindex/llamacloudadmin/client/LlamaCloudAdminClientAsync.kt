@@ -9,6 +9,7 @@ import ai.llamaindex.llamacloudadmin.services.async.InviteServiceAsync
 import ai.llamaindex.llamacloudadmin.services.async.OrganizationServiceAsync
 import ai.llamaindex.llamacloudadmin.services.async.ProjectServiceAsync
 import ai.llamaindex.llamacloudadmin.services.async.QuotaManagementServiceAsync
+import ai.llamaindex.llamacloudadmin.services.async.RoleServiceAsync
 import java.util.function.Consumer
 
 /**
@@ -49,6 +50,8 @@ interface LlamaCloudAdminClientAsync {
 
     fun organizations(): OrganizationServiceAsync
 
+    fun roles(): RoleServiceAsync
+
     fun projects(): ProjectServiceAsync
 
     fun invites(): InviteServiceAsync
@@ -88,6 +91,8 @@ interface LlamaCloudAdminClientAsync {
         ): LlamaCloudAdminClientAsync.WithRawResponse
 
         fun organizations(): OrganizationServiceAsync.WithRawResponse
+
+        fun roles(): RoleServiceAsync.WithRawResponse
 
         fun projects(): ProjectServiceAsync.WithRawResponse
 

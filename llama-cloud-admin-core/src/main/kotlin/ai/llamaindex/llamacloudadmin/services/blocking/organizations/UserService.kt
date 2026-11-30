@@ -18,6 +18,8 @@ import ai.llamaindex.llamacloudadmin.models.organizations.users.UserListProjects
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserListProjectsResponse
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserRemoveFromProjectParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserRemoveFromProjectResponse
+import ai.llamaindex.llamacloudadmin.models.organizations.users.UserSetAccessParams
+import ai.llamaindex.llamacloudadmin.models.organizations.users.UserSetAccessResponse
 import com.google.errorprone.annotations.MustBeClosed
 import java.util.function.Consumer
 
@@ -259,6 +261,31 @@ interface UserService {
         params: UserRemoveFromProjectParams,
         requestOptions: RequestOptions = RequestOptions.none(),
     ): UserRemoveFromProjectResponse
+
+    /**
+     * Set every role a member holds in the organization, replacing the ones they hold now.
+     *
+     * The changes apply together or not at all. Returns the member's grants afterwards.
+     */
+    fun setAccess(userId: String, params: UserSetAccessParams): UserSetAccessResponse =
+        setAccess(userId, params, RequestOptions.none())
+
+    /** @see setAccess */
+    fun setAccess(
+        userId: String,
+        params: UserSetAccessParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): UserSetAccessResponse = setAccess(params.toBuilder().userId(userId).build(), requestOptions)
+
+    /** @see setAccess */
+    fun setAccess(params: UserSetAccessParams): UserSetAccessResponse =
+        setAccess(params, RequestOptions.none())
+
+    /** @see setAccess */
+    fun setAccess(
+        params: UserSetAccessParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): UserSetAccessResponse
 
     /** A view of [UserService] that provides access to raw HTTP responses for each method. */
     interface WithRawResponse {
@@ -537,5 +564,37 @@ interface UserService {
             params: UserRemoveFromProjectParams,
             requestOptions: RequestOptions = RequestOptions.none(),
         ): HttpResponseFor<UserRemoveFromProjectResponse>
+
+        /**
+         * Returns a raw HTTP response for `put
+         * /api/v2/organizations/{organization_id}/users/{user_id}/access`, but is otherwise the
+         * same as [UserService.setAccess].
+         */
+        @MustBeClosed
+        fun setAccess(
+            userId: String,
+            params: UserSetAccessParams,
+        ): HttpResponseFor<UserSetAccessResponse> = setAccess(userId, params, RequestOptions.none())
+
+        /** @see setAccess */
+        @MustBeClosed
+        fun setAccess(
+            userId: String,
+            params: UserSetAccessParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): HttpResponseFor<UserSetAccessResponse> =
+            setAccess(params.toBuilder().userId(userId).build(), requestOptions)
+
+        /** @see setAccess */
+        @MustBeClosed
+        fun setAccess(params: UserSetAccessParams): HttpResponseFor<UserSetAccessResponse> =
+            setAccess(params, RequestOptions.none())
+
+        /** @see setAccess */
+        @MustBeClosed
+        fun setAccess(
+            params: UserSetAccessParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): HttpResponseFor<UserSetAccessResponse>
     }
 }
