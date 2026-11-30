@@ -17,6 +17,8 @@ import ai.llamaindex.llamacloudadmin.models.organizations.users.UserDeleteParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserListMembersParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserListProjectsParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserListProjectsResponse
+import ai.llamaindex.llamacloudadmin.models.organizations.users.UserQueryProjectsPageAsync
+import ai.llamaindex.llamacloudadmin.models.organizations.users.UserQueryProjectsParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserRemoveFromProjectParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserRemoveFromProjectResponse
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserSetAccessParams
@@ -246,6 +248,37 @@ interface UserServiceAsync {
         params: UserListProjectsParams,
         requestOptions: RequestOptions = RequestOptions.none(),
     ): CompletableFuture<List<UserListProjectsResponse>>
+
+    /**
+     * List the projects a member of this organization can reach, newest first.
+     *
+     * Requires org admin, and rejects project-scoped API keys. To list your own projects, use `GET
+     * /api/v2/projects`.
+     */
+    fun queryProjects(
+        userId: String,
+        params: UserQueryProjectsParams,
+    ): CompletableFuture<UserQueryProjectsPageAsync> =
+        queryProjects(userId, params, RequestOptions.none())
+
+    /** @see queryProjects */
+    fun queryProjects(
+        userId: String,
+        params: UserQueryProjectsParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): CompletableFuture<UserQueryProjectsPageAsync> =
+        queryProjects(params.toBuilder().userId(userId).build(), requestOptions)
+
+    /** @see queryProjects */
+    fun queryProjects(
+        params: UserQueryProjectsParams
+    ): CompletableFuture<UserQueryProjectsPageAsync> = queryProjects(params, RequestOptions.none())
+
+    /** @see queryProjects */
+    fun queryProjects(
+        params: UserQueryProjectsParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): CompletableFuture<UserQueryProjectsPageAsync>
 
     /**
      * Remove a user from a project.
@@ -535,6 +568,37 @@ interface UserServiceAsync {
             params: UserListProjectsParams,
             requestOptions: RequestOptions = RequestOptions.none(),
         ): CompletableFuture<HttpResponseFor<List<UserListProjectsResponse>>>
+
+        /**
+         * Returns a raw HTTP response for `get
+         * /api/v2/organizations/{organization_id}/users/{user_id}/projects`, but is otherwise the
+         * same as [UserServiceAsync.queryProjects].
+         */
+        fun queryProjects(
+            userId: String,
+            params: UserQueryProjectsParams,
+        ): CompletableFuture<HttpResponseFor<UserQueryProjectsPageAsync>> =
+            queryProjects(userId, params, RequestOptions.none())
+
+        /** @see queryProjects */
+        fun queryProjects(
+            userId: String,
+            params: UserQueryProjectsParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): CompletableFuture<HttpResponseFor<UserQueryProjectsPageAsync>> =
+            queryProjects(params.toBuilder().userId(userId).build(), requestOptions)
+
+        /** @see queryProjects */
+        fun queryProjects(
+            params: UserQueryProjectsParams
+        ): CompletableFuture<HttpResponseFor<UserQueryProjectsPageAsync>> =
+            queryProjects(params, RequestOptions.none())
+
+        /** @see queryProjects */
+        fun queryProjects(
+            params: UserQueryProjectsParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): CompletableFuture<HttpResponseFor<UserQueryProjectsPageAsync>>
 
         /**
          * Returns a raw HTTP response for `delete
