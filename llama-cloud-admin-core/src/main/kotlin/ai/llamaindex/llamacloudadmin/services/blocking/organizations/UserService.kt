@@ -17,6 +17,8 @@ import ai.llamaindex.llamacloudadmin.models.organizations.users.UserDeleteParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserListMembersParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserListProjectsParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserListProjectsResponse
+import ai.llamaindex.llamacloudadmin.models.organizations.users.UserQueryProjectsPage
+import ai.llamaindex.llamacloudadmin.models.organizations.users.UserQueryProjectsParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserRemoveFromProjectParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserRemoveFromProjectResponse
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserSetAccessParams
@@ -198,7 +200,8 @@ interface UserService {
      * List all projects for a user in an organization.
      *
      * Deprecated: use `GET /api/v2/organizations/{organization_id}/users/{user_id}/projects`, which
-     * is paginated.
+     * is paginated, requires org admin and rejects project-scoped API keys, where this route admits
+     * any member. To list your own projects, use `GET /api/v2/projects`.
      */
     @Deprecated("deprecated")
     fun listProjects(
@@ -226,6 +229,33 @@ interface UserService {
         params: UserListProjectsParams,
         requestOptions: RequestOptions = RequestOptions.none(),
     ): List<UserListProjectsResponse>
+
+    /**
+     * List the projects a member of this organization can reach, newest first.
+     *
+     * Requires org admin, and rejects project-scoped API keys. To list your own projects, use `GET
+     * /api/v2/projects`.
+     */
+    fun queryProjects(userId: String, params: UserQueryProjectsParams): UserQueryProjectsPage =
+        queryProjects(userId, params, RequestOptions.none())
+
+    /** @see queryProjects */
+    fun queryProjects(
+        userId: String,
+        params: UserQueryProjectsParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): UserQueryProjectsPage =
+        queryProjects(params.toBuilder().userId(userId).build(), requestOptions)
+
+    /** @see queryProjects */
+    fun queryProjects(params: UserQueryProjectsParams): UserQueryProjectsPage =
+        queryProjects(params, RequestOptions.none())
+
+    /** @see queryProjects */
+    fun queryProjects(
+        params: UserQueryProjectsParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): UserQueryProjectsPage
 
     /**
      * Remove a user from a project.
@@ -525,6 +555,39 @@ interface UserService {
             params: UserListProjectsParams,
             requestOptions: RequestOptions = RequestOptions.none(),
         ): HttpResponseFor<List<UserListProjectsResponse>>
+
+        /**
+         * Returns a raw HTTP response for `get
+         * /api/v2/organizations/{organization_id}/users/{user_id}/projects`, but is otherwise the
+         * same as [UserService.queryProjects].
+         */
+        @MustBeClosed
+        fun queryProjects(
+            userId: String,
+            params: UserQueryProjectsParams,
+        ): HttpResponseFor<UserQueryProjectsPage> =
+            queryProjects(userId, params, RequestOptions.none())
+
+        /** @see queryProjects */
+        @MustBeClosed
+        fun queryProjects(
+            userId: String,
+            params: UserQueryProjectsParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): HttpResponseFor<UserQueryProjectsPage> =
+            queryProjects(params.toBuilder().userId(userId).build(), requestOptions)
+
+        /** @see queryProjects */
+        @MustBeClosed
+        fun queryProjects(params: UserQueryProjectsParams): HttpResponseFor<UserQueryProjectsPage> =
+            queryProjects(params, RequestOptions.none())
+
+        /** @see queryProjects */
+        @MustBeClosed
+        fun queryProjects(
+            params: UserQueryProjectsParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): HttpResponseFor<UserQueryProjectsPage>
 
         /**
          * Returns a raw HTTP response for `delete
