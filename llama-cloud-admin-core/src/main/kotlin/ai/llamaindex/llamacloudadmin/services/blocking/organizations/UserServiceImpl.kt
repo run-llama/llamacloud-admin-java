@@ -28,6 +28,9 @@ import ai.llamaindex.llamacloudadmin.models.organizations.users.UserDeleteParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserListMembersParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserListProjectsParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserListProjectsResponse
+import ai.llamaindex.llamacloudadmin.models.organizations.users.UserQueryProjectsPage
+import ai.llamaindex.llamacloudadmin.models.organizations.users.UserQueryProjectsPageResponse
+import ai.llamaindex.llamacloudadmin.models.organizations.users.UserQueryProjectsParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserRemoveFromProjectParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserRemoveFromProjectResponse
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserSetAccessParams
@@ -88,6 +91,13 @@ class UserServiceImpl internal constructor(private val clientOptions: ClientOpti
     ): List<UserListProjectsResponse> =
         // get /api/v1/organizations/{organization_id}/users/{user_id}/projects
         withRawResponse().listProjects(params, requestOptions).parse()
+
+    override fun queryProjects(
+        params: UserQueryProjectsParams,
+        requestOptions: RequestOptions,
+    ): UserQueryProjectsPage =
+        // get /api/v2/organizations/{organization_id}/users/{user_id}/projects
+        withRawResponse().queryProjects(params, requestOptions).parse()
 
     @Deprecated("deprecated")
     override fun removeFromProject(
@@ -324,6 +334,51 @@ class UserServiceImpl internal constructor(private val clientOptions: ClientOpti
                         if (requestOptions.responseValidation!!) {
                             it.forEach { it.validate() }
                         }
+                    }
+            }
+        }
+
+        private val queryProjectsHandler: Handler<UserQueryProjectsPageResponse> =
+            jsonHandler<UserQueryProjectsPageResponse>(clientOptions.jsonMapper)
+
+        override fun queryProjects(
+            params: UserQueryProjectsParams,
+            requestOptions: RequestOptions,
+        ): HttpResponseFor<UserQueryProjectsPage> {
+            // We check here instead of in the params builder because this can be specified
+            // positionally or in the params class.
+            checkRequired("userId", params.userId().getOrNull())
+            val request =
+                HttpRequest.builder()
+                    .method(HttpMethod.GET)
+                    .baseUrl(clientOptions.baseUrl())
+                    .addPathSegments(
+                        "api",
+                        "v2",
+                        "organizations",
+                        params._pathParam(0),
+                        "users",
+                        params._pathParam(1),
+                        "projects",
+                    )
+                    .build()
+                    .prepare(clientOptions, params)
+            val requestOptions = requestOptions.applyDefaults(RequestOptions.from(clientOptions))
+            val response = clientOptions.httpClient.execute(request, requestOptions)
+            return errorHandler.handle(response).parseable {
+                response
+                    .use { queryProjectsHandler.handle(it) }
+                    .also {
+                        if (requestOptions.responseValidation!!) {
+                            it.validate()
+                        }
+                    }
+                    .let {
+                        UserQueryProjectsPage.builder()
+                            .service(UserServiceImpl(clientOptions))
+                            .params(params)
+                            .response(it)
+                            .build()
                     }
             }
         }
