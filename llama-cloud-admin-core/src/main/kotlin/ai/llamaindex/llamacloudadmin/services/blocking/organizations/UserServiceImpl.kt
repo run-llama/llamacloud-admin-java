@@ -19,6 +19,7 @@ import ai.llamaindex.llamacloudadmin.core.http.parseable
 import ai.llamaindex.llamacloudadmin.core.prepare
 import ai.llamaindex.llamacloudadmin.models.organizations.OrganizationMember
 import ai.llamaindex.llamacloudadmin.models.organizations.UserOrganizationRole
+import ai.llamaindex.llamacloudadmin.models.organizations.users.MemberAccess
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserAddParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserAddToProjectParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserAddToProjectResponse
@@ -29,6 +30,7 @@ import ai.llamaindex.llamacloudadmin.models.organizations.users.UserListProjects
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserListProjectsResponse
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserRemoveFromProjectParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserRemoveFromProjectResponse
+import ai.llamaindex.llamacloudadmin.models.organizations.users.UserSetAccessParams
 import java.util.function.Consumer
 import kotlin.jvm.optionals.getOrNull
 
@@ -94,6 +96,13 @@ class UserServiceImpl internal constructor(private val clientOptions: ClientOpti
     ): UserRemoveFromProjectResponse =
         // delete /api/v1/organizations/{organization_id}/users/{user_id}/projects/{project_id}
         withRawResponse().removeFromProject(params, requestOptions).parse()
+
+    override fun setAccess(
+        params: UserSetAccessParams,
+        requestOptions: RequestOptions,
+    ): MemberAccess =
+        // put /api/v2/organizations/{organization_id}/users/{user_id}/access
+        withRawResponse().setAccess(params, requestOptions).parse()
 
     class WithRawResponseImpl internal constructor(private val clientOptions: ClientOptions) :
         UserService.WithRawResponse {
@@ -352,6 +361,45 @@ class UserServiceImpl internal constructor(private val clientOptions: ClientOpti
             return errorHandler.handle(response).parseable {
                 response
                     .use { removeFromProjectHandler.handle(it) }
+                    .also {
+                        if (requestOptions.responseValidation!!) {
+                            it.validate()
+                        }
+                    }
+            }
+        }
+
+        private val setAccessHandler: Handler<MemberAccess> =
+            jsonHandler<MemberAccess>(clientOptions.jsonMapper)
+
+        override fun setAccess(
+            params: UserSetAccessParams,
+            requestOptions: RequestOptions,
+        ): HttpResponseFor<MemberAccess> {
+            // We check here instead of in the params builder because this can be specified
+            // positionally or in the params class.
+            checkRequired("userId", params.userId().getOrNull())
+            val request =
+                HttpRequest.builder()
+                    .method(HttpMethod.PUT)
+                    .baseUrl(clientOptions.baseUrl())
+                    .addPathSegments(
+                        "api",
+                        "v2",
+                        "organizations",
+                        params._pathParam(0),
+                        "users",
+                        params._pathParam(1),
+                        "access",
+                    )
+                    .body(json(clientOptions.jsonMapper, params._body()))
+                    .build()
+                    .prepare(clientOptions, params)
+            val requestOptions = requestOptions.applyDefaults(RequestOptions.from(clientOptions))
+            val response = clientOptions.httpClient.execute(request, requestOptions)
+            return errorHandler.handle(response).parseable {
+                response
+                    .use { setAccessHandler.handle(it) }
                     .also {
                         if (requestOptions.responseValidation!!) {
                             it.validate()
