@@ -198,7 +198,8 @@ interface UserService {
      * List all projects for a user in an organization.
      *
      * Deprecated: use `GET /api/v2/organizations/{organization_id}/users/{user_id}/projects`, which
-     * is paginated.
+     * is paginated, requires org admin and rejects project-scoped API keys, where this route admits
+     * any member. To list your own projects, use `GET /api/v2/projects`.
      */
     @Deprecated("deprecated")
     fun listProjects(
