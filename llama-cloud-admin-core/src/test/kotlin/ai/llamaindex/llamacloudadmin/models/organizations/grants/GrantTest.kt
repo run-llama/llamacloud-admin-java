@@ -27,9 +27,9 @@ internal class GrantTest {
         assertThat(grant.principal())
             .isEqualTo(
                 Grant.Principal.ofInvite(
-                    Grant.Principal.Invite.builder()
+                    InvitePrincipal.builder()
                         .email("email")
-                        .type(Grant.Principal.Invite.Type.INVITE)
+                        .type(InvitePrincipal.Type.INVITE)
                         .build()
                 )
             )
@@ -37,9 +37,9 @@ internal class GrantTest {
         assertThat(grant.scope())
             .isEqualTo(
                 Grant.Scope.ofOrganization(
-                    Grant.Scope.Organization.builder()
+                    OrganizationScope.builder()
                         .organizationId("organization_id")
-                        .type(Grant.Scope.Organization.Type.ORGANIZATION)
+                        .type(OrganizationScope.Type.ORGANIZATION)
                         .build()
                 )
             )
