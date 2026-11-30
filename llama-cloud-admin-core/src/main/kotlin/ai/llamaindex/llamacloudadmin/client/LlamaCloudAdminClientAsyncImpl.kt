@@ -16,6 +16,8 @@ import ai.llamaindex.llamacloudadmin.services.async.ProjectServiceAsync
 import ai.llamaindex.llamacloudadmin.services.async.ProjectServiceAsyncImpl
 import ai.llamaindex.llamacloudadmin.services.async.QuotaManagementServiceAsync
 import ai.llamaindex.llamacloudadmin.services.async.QuotaManagementServiceAsyncImpl
+import ai.llamaindex.llamacloudadmin.services.async.RoleServiceAsync
+import ai.llamaindex.llamacloudadmin.services.async.RoleServiceAsyncImpl
 import java.util.function.Consumer
 
 class LlamaCloudAdminClientAsyncImpl(private val clientOptions: ClientOptions) :
@@ -39,6 +41,8 @@ class LlamaCloudAdminClientAsyncImpl(private val clientOptions: ClientOptions) :
     private val organizations: OrganizationServiceAsync by lazy {
         OrganizationServiceAsyncImpl(clientOptionsWithUserAgent)
     }
+
+    private val roles: RoleServiceAsync by lazy { RoleServiceAsyncImpl(clientOptionsWithUserAgent) }
 
     private val projects: ProjectServiceAsync by lazy {
         ProjectServiceAsyncImpl(clientOptionsWithUserAgent)
@@ -71,6 +75,8 @@ class LlamaCloudAdminClientAsyncImpl(private val clientOptions: ClientOptions) :
 
     override fun organizations(): OrganizationServiceAsync = organizations
 
+    override fun roles(): RoleServiceAsync = roles
+
     override fun projects(): ProjectServiceAsync = projects
 
     override fun invites(): InviteServiceAsync = invites
@@ -88,6 +94,10 @@ class LlamaCloudAdminClientAsyncImpl(private val clientOptions: ClientOptions) :
 
         private val organizations: OrganizationServiceAsync.WithRawResponse by lazy {
             OrganizationServiceAsyncImpl.WithRawResponseImpl(clientOptions)
+        }
+
+        private val roles: RoleServiceAsync.WithRawResponse by lazy {
+            RoleServiceAsyncImpl.WithRawResponseImpl(clientOptions)
         }
 
         private val projects: ProjectServiceAsync.WithRawResponse by lazy {
@@ -118,6 +128,8 @@ class LlamaCloudAdminClientAsyncImpl(private val clientOptions: ClientOptions) :
             )
 
         override fun organizations(): OrganizationServiceAsync.WithRawResponse = organizations
+
+        override fun roles(): RoleServiceAsync.WithRawResponse = roles
 
         override fun projects(): ProjectServiceAsync.WithRawResponse = projects
 

@@ -15,6 +15,7 @@ import ai.llamaindex.llamacloudadmin.models.organizations.OrganizationListPage
 import ai.llamaindex.llamacloudadmin.models.organizations.OrganizationListParams
 import ai.llamaindex.llamacloudadmin.models.organizations.OrganizationUpdateParams
 import ai.llamaindex.llamacloudadmin.models.organizations.UsageAndPlan
+import ai.llamaindex.llamacloudadmin.services.blocking.organizations.GrantService
 import ai.llamaindex.llamacloudadmin.services.blocking.organizations.RoleService
 import ai.llamaindex.llamacloudadmin.services.blocking.organizations.UserService
 import com.google.errorprone.annotations.MustBeClosed
@@ -37,6 +38,8 @@ interface OrganizationService {
     fun users(): UserService
 
     fun roles(): RoleService
+
+    fun grants(): GrantService
 
     /** Create a new organization. */
     fun create(params: OrganizationCreateParams): Organization =
@@ -199,6 +202,8 @@ interface OrganizationService {
         fun users(): UserService.WithRawResponse
 
         fun roles(): RoleService.WithRawResponse
+
+        fun grants(): GrantService.WithRawResponse
 
         /**
          * Returns a raw HTTP response for `post /api/v2/organizations`, but is otherwise the same
