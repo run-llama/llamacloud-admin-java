@@ -20,7 +20,7 @@ import java.util.Objects
 import kotlin.jvm.optionals.getOrNull
 
 /** The grants a member holds in an organization after their access was set. */
-class UserSetAccessResponse
+class MemberAccess
 @JsonCreator(mode = JsonCreator.Mode.DISABLED)
 private constructor(
     private val grants: JsonField<List<Grant>>,
@@ -79,7 +79,7 @@ private constructor(
     companion object {
 
         /**
-         * Returns a mutable builder for constructing an instance of [UserSetAccessResponse].
+         * Returns a mutable builder for constructing an instance of [MemberAccess].
          *
          * The following fields are required:
          * ```java
@@ -90,7 +90,7 @@ private constructor(
         @JvmStatic fun builder() = Builder()
     }
 
-    /** A builder for [UserSetAccessResponse]. */
+    /** A builder for [MemberAccess]. */
     class Builder internal constructor() {
 
         private var grants: JsonField<MutableList<Grant>>? = null
@@ -98,10 +98,10 @@ private constructor(
         private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
         @JvmSynthetic
-        internal fun from(userSetAccessResponse: UserSetAccessResponse) = apply {
-            grants = userSetAccessResponse.grants.map { it.toMutableList() }
-            userId = userSetAccessResponse.userId
-            additionalProperties = userSetAccessResponse.additionalProperties.toMutableMap()
+        internal fun from(memberAccess: MemberAccess) = apply {
+            grants = memberAccess.grants.map { it.toMutableList() }
+            userId = memberAccess.userId
+            additionalProperties = memberAccess.additionalProperties.toMutableMap()
         }
 
         /** The member's grants, newest first. */
@@ -161,7 +161,7 @@ private constructor(
         }
 
         /**
-         * Returns an immutable instance of [UserSetAccessResponse].
+         * Returns an immutable instance of [MemberAccess].
          *
          * Further updates to this [Builder] will not mutate the returned instance.
          *
@@ -173,8 +173,8 @@ private constructor(
          *
          * @throws IllegalStateException if any required field is unset.
          */
-        fun build(): UserSetAccessResponse =
-            UserSetAccessResponse(
+        fun build(): MemberAccess =
+            MemberAccess(
                 checkRequired("grants", grants).map { it.toImmutable() },
                 checkRequired("userId", userId),
                 additionalProperties.toMutableMap(),
@@ -191,7 +191,7 @@ private constructor(
      * @throws LlamaCloudAdminInvalidDataException if any value type in this object doesn't match
      *   its expected type.
      */
-    fun validate(): UserSetAccessResponse = apply {
+    fun validate(): MemberAccess = apply {
         if (validated) {
             return@apply
         }
@@ -224,7 +224,7 @@ private constructor(
             return true
         }
 
-        return other is UserSetAccessResponse &&
+        return other is MemberAccess &&
             grants == other.grants &&
             userId == other.userId &&
             additionalProperties == other.additionalProperties
@@ -235,5 +235,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "UserSetAccessResponse{grants=$grants, userId=$userId, additionalProperties=$additionalProperties}"
+        "MemberAccess{grants=$grants, userId=$userId, additionalProperties=$additionalProperties}"
 }

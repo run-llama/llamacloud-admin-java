@@ -145,7 +145,7 @@ internal class UserServiceTest {
         val client = LlamaCloudAdminOkHttpClient.builder().apiKey("My API Key").build()
         val userService = client.organizations().users()
 
-        val response =
+        val memberAccess =
             userService.setAccess(
                 UserSetAccessParams.builder()
                     .organizationId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
@@ -160,6 +160,6 @@ internal class UserServiceTest {
                     .build()
             )
 
-        response.validate()
+        memberAccess.validate()
     }
 }

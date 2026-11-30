@@ -8,6 +8,7 @@ import ai.llamaindex.llamacloudadmin.core.http.HttpResponse
 import ai.llamaindex.llamacloudadmin.core.http.HttpResponseFor
 import ai.llamaindex.llamacloudadmin.models.organizations.OrganizationMember
 import ai.llamaindex.llamacloudadmin.models.organizations.UserOrganizationRole
+import ai.llamaindex.llamacloudadmin.models.organizations.users.MemberAccess
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserAddParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserAddToProjectParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserAddToProjectResponse
@@ -19,7 +20,6 @@ import ai.llamaindex.llamacloudadmin.models.organizations.users.UserListProjects
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserRemoveFromProjectParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserRemoveFromProjectResponse
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserSetAccessParams
-import ai.llamaindex.llamacloudadmin.models.organizations.users.UserSetAccessResponse
 import com.google.errorprone.annotations.MustBeClosed
 import java.util.function.Consumer
 
@@ -267,7 +267,7 @@ interface UserService {
      *
      * The changes apply together or not at all. Returns the member's grants afterwards.
      */
-    fun setAccess(userId: String, params: UserSetAccessParams): UserSetAccessResponse =
+    fun setAccess(userId: String, params: UserSetAccessParams): MemberAccess =
         setAccess(userId, params, RequestOptions.none())
 
     /** @see setAccess */
@@ -275,17 +275,17 @@ interface UserService {
         userId: String,
         params: UserSetAccessParams,
         requestOptions: RequestOptions = RequestOptions.none(),
-    ): UserSetAccessResponse = setAccess(params.toBuilder().userId(userId).build(), requestOptions)
+    ): MemberAccess = setAccess(params.toBuilder().userId(userId).build(), requestOptions)
 
     /** @see setAccess */
-    fun setAccess(params: UserSetAccessParams): UserSetAccessResponse =
+    fun setAccess(params: UserSetAccessParams): MemberAccess =
         setAccess(params, RequestOptions.none())
 
     /** @see setAccess */
     fun setAccess(
         params: UserSetAccessParams,
         requestOptions: RequestOptions = RequestOptions.none(),
-    ): UserSetAccessResponse
+    ): MemberAccess
 
     /** A view of [UserService] that provides access to raw HTTP responses for each method. */
     interface WithRawResponse {
@@ -571,10 +571,8 @@ interface UserService {
          * same as [UserService.setAccess].
          */
         @MustBeClosed
-        fun setAccess(
-            userId: String,
-            params: UserSetAccessParams,
-        ): HttpResponseFor<UserSetAccessResponse> = setAccess(userId, params, RequestOptions.none())
+        fun setAccess(userId: String, params: UserSetAccessParams): HttpResponseFor<MemberAccess> =
+            setAccess(userId, params, RequestOptions.none())
 
         /** @see setAccess */
         @MustBeClosed
@@ -582,12 +580,12 @@ interface UserService {
             userId: String,
             params: UserSetAccessParams,
             requestOptions: RequestOptions = RequestOptions.none(),
-        ): HttpResponseFor<UserSetAccessResponse> =
+        ): HttpResponseFor<MemberAccess> =
             setAccess(params.toBuilder().userId(userId).build(), requestOptions)
 
         /** @see setAccess */
         @MustBeClosed
-        fun setAccess(params: UserSetAccessParams): HttpResponseFor<UserSetAccessResponse> =
+        fun setAccess(params: UserSetAccessParams): HttpResponseFor<MemberAccess> =
             setAccess(params, RequestOptions.none())
 
         /** @see setAccess */
@@ -595,6 +593,6 @@ interface UserService {
         fun setAccess(
             params: UserSetAccessParams,
             requestOptions: RequestOptions = RequestOptions.none(),
-        ): HttpResponseFor<UserSetAccessResponse>
+        ): HttpResponseFor<MemberAccess>
     }
 }

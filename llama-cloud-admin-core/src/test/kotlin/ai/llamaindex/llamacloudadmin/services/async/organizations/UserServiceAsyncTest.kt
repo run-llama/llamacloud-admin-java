@@ -155,7 +155,7 @@ internal class UserServiceAsyncTest {
         val client = LlamaCloudAdminOkHttpClientAsync.builder().apiKey("My API Key").build()
         val userServiceAsync = client.organizations().users()
 
-        val responseFuture =
+        val memberAccessFuture =
             userServiceAsync.setAccess(
                 UserSetAccessParams.builder()
                     .organizationId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
@@ -170,7 +170,7 @@ internal class UserServiceAsyncTest {
                     .build()
             )
 
-        val response = responseFuture.get()
-        response.validate()
+        val memberAccess = memberAccessFuture.get()
+        memberAccess.validate()
     }
 }

@@ -8,6 +8,7 @@ import ai.llamaindex.llamacloudadmin.core.http.HttpResponse
 import ai.llamaindex.llamacloudadmin.core.http.HttpResponseFor
 import ai.llamaindex.llamacloudadmin.models.organizations.OrganizationMember
 import ai.llamaindex.llamacloudadmin.models.organizations.UserOrganizationRole
+import ai.llamaindex.llamacloudadmin.models.organizations.users.MemberAccess
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserAddParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserAddToProjectParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserAddToProjectResponse
@@ -19,7 +20,6 @@ import ai.llamaindex.llamacloudadmin.models.organizations.users.UserListProjects
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserRemoveFromProjectParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserRemoveFromProjectResponse
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserSetAccessParams
-import ai.llamaindex.llamacloudadmin.models.organizations.users.UserSetAccessResponse
 import java.util.concurrent.CompletableFuture
 import java.util.function.Consumer
 
@@ -289,28 +289,26 @@ interface UserServiceAsync {
      *
      * The changes apply together or not at all. Returns the member's grants afterwards.
      */
-    fun setAccess(
-        userId: String,
-        params: UserSetAccessParams,
-    ): CompletableFuture<UserSetAccessResponse> = setAccess(userId, params, RequestOptions.none())
+    fun setAccess(userId: String, params: UserSetAccessParams): CompletableFuture<MemberAccess> =
+        setAccess(userId, params, RequestOptions.none())
 
     /** @see setAccess */
     fun setAccess(
         userId: String,
         params: UserSetAccessParams,
         requestOptions: RequestOptions = RequestOptions.none(),
-    ): CompletableFuture<UserSetAccessResponse> =
+    ): CompletableFuture<MemberAccess> =
         setAccess(params.toBuilder().userId(userId).build(), requestOptions)
 
     /** @see setAccess */
-    fun setAccess(params: UserSetAccessParams): CompletableFuture<UserSetAccessResponse> =
+    fun setAccess(params: UserSetAccessParams): CompletableFuture<MemberAccess> =
         setAccess(params, RequestOptions.none())
 
     /** @see setAccess */
     fun setAccess(
         params: UserSetAccessParams,
         requestOptions: RequestOptions = RequestOptions.none(),
-    ): CompletableFuture<UserSetAccessResponse>
+    ): CompletableFuture<MemberAccess>
 
     /** A view of [UserServiceAsync] that provides access to raw HTTP responses for each method. */
     interface WithRawResponse {
@@ -580,7 +578,7 @@ interface UserServiceAsync {
         fun setAccess(
             userId: String,
             params: UserSetAccessParams,
-        ): CompletableFuture<HttpResponseFor<UserSetAccessResponse>> =
+        ): CompletableFuture<HttpResponseFor<MemberAccess>> =
             setAccess(userId, params, RequestOptions.none())
 
         /** @see setAccess */
@@ -588,19 +586,19 @@ interface UserServiceAsync {
             userId: String,
             params: UserSetAccessParams,
             requestOptions: RequestOptions = RequestOptions.none(),
-        ): CompletableFuture<HttpResponseFor<UserSetAccessResponse>> =
+        ): CompletableFuture<HttpResponseFor<MemberAccess>> =
             setAccess(params.toBuilder().userId(userId).build(), requestOptions)
 
         /** @see setAccess */
         fun setAccess(
             params: UserSetAccessParams
-        ): CompletableFuture<HttpResponseFor<UserSetAccessResponse>> =
+        ): CompletableFuture<HttpResponseFor<MemberAccess>> =
             setAccess(params, RequestOptions.none())
 
         /** @see setAccess */
         fun setAccess(
             params: UserSetAccessParams,
             requestOptions: RequestOptions = RequestOptions.none(),
-        ): CompletableFuture<HttpResponseFor<UserSetAccessResponse>>
+        ): CompletableFuture<HttpResponseFor<MemberAccess>>
     }
 }

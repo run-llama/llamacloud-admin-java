@@ -19,6 +19,7 @@ import ai.llamaindex.llamacloudadmin.core.http.parseable
 import ai.llamaindex.llamacloudadmin.core.prepareAsync
 import ai.llamaindex.llamacloudadmin.models.organizations.OrganizationMember
 import ai.llamaindex.llamacloudadmin.models.organizations.UserOrganizationRole
+import ai.llamaindex.llamacloudadmin.models.organizations.users.MemberAccess
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserAddParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserAddToProjectParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserAddToProjectResponse
@@ -30,7 +31,6 @@ import ai.llamaindex.llamacloudadmin.models.organizations.users.UserListProjects
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserRemoveFromProjectParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserRemoveFromProjectResponse
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserSetAccessParams
-import ai.llamaindex.llamacloudadmin.models.organizations.users.UserSetAccessResponse
 import java.util.concurrent.CompletableFuture
 import java.util.function.Consumer
 import kotlin.jvm.optionals.getOrNull
@@ -104,7 +104,7 @@ class UserServiceAsyncImpl internal constructor(private val clientOptions: Clien
     override fun setAccess(
         params: UserSetAccessParams,
         requestOptions: RequestOptions,
-    ): CompletableFuture<UserSetAccessResponse> =
+    ): CompletableFuture<MemberAccess> =
         // put /api/v2/organizations/{organization_id}/users/{user_id}/access
         withRawResponse().setAccess(params, requestOptions).thenApply { it.parse() }
 
@@ -394,13 +394,13 @@ class UserServiceAsyncImpl internal constructor(private val clientOptions: Clien
                 }
         }
 
-        private val setAccessHandler: Handler<UserSetAccessResponse> =
-            jsonHandler<UserSetAccessResponse>(clientOptions.jsonMapper)
+        private val setAccessHandler: Handler<MemberAccess> =
+            jsonHandler<MemberAccess>(clientOptions.jsonMapper)
 
         override fun setAccess(
             params: UserSetAccessParams,
             requestOptions: RequestOptions,
-        ): CompletableFuture<HttpResponseFor<UserSetAccessResponse>> {
+        ): CompletableFuture<HttpResponseFor<MemberAccess>> {
             // We check here instead of in the params builder because this can be specified
             // positionally or in the params class.
             checkRequired("userId", params.userId().getOrNull())

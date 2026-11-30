@@ -9,12 +9,12 @@ import java.time.OffsetDateTime
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
-internal class UserSetAccessResponseTest {
+internal class MemberAccessTest {
 
     @Test
     fun create() {
-        val userSetAccessResponse =
-            UserSetAccessResponse.builder()
+        val memberAccess =
+            MemberAccess.builder()
                 .addGrant(
                     Grant.builder()
                         .id("id")
@@ -28,7 +28,7 @@ internal class UserSetAccessResponseTest {
                 .userId("user_id")
                 .build()
 
-        assertThat(userSetAccessResponse.grants())
+        assertThat(memberAccess.grants())
             .containsExactly(
                 Grant.builder()
                     .id("id")
@@ -39,14 +39,14 @@ internal class UserSetAccessResponseTest {
                     .updatedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                     .build()
             )
-        assertThat(userSetAccessResponse.userId()).isEqualTo("user_id")
+        assertThat(memberAccess.userId()).isEqualTo("user_id")
     }
 
     @Test
     fun roundtrip() {
         val jsonMapper = jsonMapper()
-        val userSetAccessResponse =
-            UserSetAccessResponse.builder()
+        val memberAccess =
+            MemberAccess.builder()
                 .addGrant(
                     Grant.builder()
                         .id("id")
@@ -60,12 +60,12 @@ internal class UserSetAccessResponseTest {
                 .userId("user_id")
                 .build()
 
-        val roundtrippedUserSetAccessResponse =
+        val roundtrippedMemberAccess =
             jsonMapper.readValue(
-                jsonMapper.writeValueAsString(userSetAccessResponse),
-                jacksonTypeRef<UserSetAccessResponse>(),
+                jsonMapper.writeValueAsString(memberAccess),
+                jacksonTypeRef<MemberAccess>(),
             )
 
-        assertThat(roundtrippedUserSetAccessResponse).isEqualTo(userSetAccessResponse)
+        assertThat(roundtrippedMemberAccess).isEqualTo(memberAccess)
     }
 }
