@@ -22,7 +22,17 @@ import java.util.Objects
 import java.util.Optional
 import kotlin.jvm.optionals.getOrNull
 
-/** Assign a role to a user in an organization, optionally limited to some of its projects. */
+/**
+ * Assign a role to a user in an organization, optionally limited to some of its projects.
+ *
+ * Deprecated: to change one role, use `PUT
+ * /api/v2/organizations/{organization_id}/grants/{grant_id}` (or `POST …/grants` on a scope where
+ * they hold no role). To set everything a member holds, use `PUT …/users/{user_id}/access`, which
+ * replaces their project roles too, where this route with no `project_ids` kept them. Both take
+ * only `admin` and `viewer_v2`, and return 404 for someone with no access to the organization yet
+ * (add them first).
+ */
+@Deprecated("deprecated")
 class UserAssignRoleParams
 private constructor(
     private val pathOrganizationId: String?,

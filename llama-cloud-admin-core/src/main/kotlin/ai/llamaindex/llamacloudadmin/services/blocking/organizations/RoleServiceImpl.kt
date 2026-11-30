@@ -31,6 +31,7 @@ class RoleServiceImpl internal constructor(private val clientOptions: ClientOpti
     override fun withOptions(modifier: Consumer<ClientOptions.Builder>): RoleService =
         RoleServiceImpl(clientOptions.toBuilder().apply(modifier::accept).build())
 
+    @Deprecated("deprecated")
     override fun list(params: RoleListParams, requestOptions: RequestOptions): List<Role> =
         // get /api/v1/organizations/{organization_id}/roles
         withRawResponse().list(params, requestOptions).parse()
@@ -51,6 +52,7 @@ class RoleServiceImpl internal constructor(private val clientOptions: ClientOpti
         private val listHandler: Handler<List<Role>> =
             jsonHandler<List<Role>>(clientOptions.jsonMapper)
 
+        @Deprecated("deprecated")
         override fun list(
             params: RoleListParams,
             requestOptions: RequestOptions,

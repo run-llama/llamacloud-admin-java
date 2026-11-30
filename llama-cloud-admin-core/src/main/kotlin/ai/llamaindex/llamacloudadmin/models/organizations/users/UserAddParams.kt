@@ -269,7 +269,7 @@ private constructor(
         fun role(): Optional<Role> = role.getOptional("role")
 
         /**
-         * The role ID to assign to the user.
+         * The role ID to assign to the user. Deprecated: use `role`, which names the role.
          *
          * @throws LlamaCloudAdminInvalidDataException if the JSON field has an unexpected type
          *   (e.g. if the server responded with an unexpected value).
@@ -425,7 +425,7 @@ private constructor(
              */
             fun role(role: JsonField<Role>) = apply { this.role = role }
 
-            /** The role ID to assign to the user. */
+            /** The role ID to assign to the user. Deprecated: use `role`, which names the role. */
             fun roleId(roleId: String?) = roleId(JsonField.ofNullable(roleId))
 
             /** Alias for calling [Builder.roleId] with `roleId.orElse(null)`. */

@@ -24,10 +24,17 @@ interface RoleService {
      */
     fun withOptions(modifier: Consumer<ClientOptions.Builder>): RoleService
 
-    /** List all roles in an organization. */
+    /**
+     * List all roles in an organization.
+     *
+     * Deprecated: use `GET /api/v2/roles`, which names each role per scope with its permissions.
+     * Grants take role names, so no role id is needed.
+     */
+    @Deprecated("deprecated")
     fun list(organizationId: String): List<Role> = list(organizationId, RoleListParams.none())
 
     /** @see list */
+    @Deprecated("deprecated")
     fun list(
         organizationId: String,
         params: RoleListParams = RoleListParams.none(),
@@ -35,19 +42,23 @@ interface RoleService {
     ): List<Role> = list(params.toBuilder().organizationId(organizationId).build(), requestOptions)
 
     /** @see list */
+    @Deprecated("deprecated")
     fun list(organizationId: String, params: RoleListParams = RoleListParams.none()): List<Role> =
         list(organizationId, params, RequestOptions.none())
 
     /** @see list */
+    @Deprecated("deprecated")
     fun list(
         params: RoleListParams,
         requestOptions: RequestOptions = RequestOptions.none(),
     ): List<Role>
 
     /** @see list */
+    @Deprecated("deprecated")
     fun list(params: RoleListParams): List<Role> = list(params, RequestOptions.none())
 
     /** @see list */
+    @Deprecated("deprecated")
     fun list(organizationId: String, requestOptions: RequestOptions): List<Role> =
         list(organizationId, RoleListParams.none(), requestOptions)
 
@@ -65,11 +76,13 @@ interface RoleService {
          * Returns a raw HTTP response for `get /api/v1/organizations/{organization_id}/roles`, but
          * is otherwise the same as [RoleService.list].
          */
+        @Deprecated("deprecated")
         @MustBeClosed
         fun list(organizationId: String): HttpResponseFor<List<Role>> =
             list(organizationId, RoleListParams.none())
 
         /** @see list */
+        @Deprecated("deprecated")
         @MustBeClosed
         fun list(
             organizationId: String,
@@ -79,6 +92,7 @@ interface RoleService {
             list(params.toBuilder().organizationId(organizationId).build(), requestOptions)
 
         /** @see list */
+        @Deprecated("deprecated")
         @MustBeClosed
         fun list(
             organizationId: String,
@@ -86,6 +100,7 @@ interface RoleService {
         ): HttpResponseFor<List<Role>> = list(organizationId, params, RequestOptions.none())
 
         /** @see list */
+        @Deprecated("deprecated")
         @MustBeClosed
         fun list(
             params: RoleListParams,
@@ -93,11 +108,13 @@ interface RoleService {
         ): HttpResponseFor<List<Role>>
 
         /** @see list */
+        @Deprecated("deprecated")
         @MustBeClosed
         fun list(params: RoleListParams): HttpResponseFor<List<Role>> =
             list(params, RequestOptions.none())
 
         /** @see list */
+        @Deprecated("deprecated")
         @MustBeClosed
         fun list(
             organizationId: String,
