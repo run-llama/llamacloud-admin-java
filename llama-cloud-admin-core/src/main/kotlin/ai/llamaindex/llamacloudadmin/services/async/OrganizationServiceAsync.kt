@@ -15,6 +15,7 @@ import ai.llamaindex.llamacloudadmin.models.organizations.OrganizationListPageAs
 import ai.llamaindex.llamacloudadmin.models.organizations.OrganizationListParams
 import ai.llamaindex.llamacloudadmin.models.organizations.OrganizationUpdateParams
 import ai.llamaindex.llamacloudadmin.models.organizations.UsageAndPlan
+import ai.llamaindex.llamacloudadmin.services.async.organizations.GrantServiceAsync
 import ai.llamaindex.llamacloudadmin.services.async.organizations.RoleServiceAsync
 import ai.llamaindex.llamacloudadmin.services.async.organizations.UserServiceAsync
 import java.util.concurrent.CompletableFuture
@@ -37,6 +38,8 @@ interface OrganizationServiceAsync {
     fun users(): UserServiceAsync
 
     fun roles(): RoleServiceAsync
+
+    fun grants(): GrantServiceAsync
 
     /** Create a new organization. */
     fun create(params: OrganizationCreateParams): CompletableFuture<Organization> =
@@ -214,6 +217,8 @@ interface OrganizationServiceAsync {
         fun users(): UserServiceAsync.WithRawResponse
 
         fun roles(): RoleServiceAsync.WithRawResponse
+
+        fun grants(): GrantServiceAsync.WithRawResponse
 
         /**
          * Returns a raw HTTP response for `post /api/v2/organizations`, but is otherwise the same
