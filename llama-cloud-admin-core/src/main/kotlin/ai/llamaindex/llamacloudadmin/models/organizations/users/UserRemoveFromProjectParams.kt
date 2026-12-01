@@ -20,7 +20,9 @@ import kotlin.jvm.optionals.getOrNull
  * …/grants/{grant_id}`. Deleting a member's last grant returns 409 (remove the member instead), and
  * your own grant returns 400.
  */
-@Deprecated("deprecated")
+@Deprecated(
+    "Find the grant with `client.organizations.grants.list()`, then call `grants.delete()`; deleting a member's last grant returns 409 (remove the member instead)"
+)
 class UserRemoveFromProjectParams
 private constructor(
     private val organizationId: String,

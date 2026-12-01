@@ -17,7 +17,9 @@ import kotlin.jvm.optionals.getOrNull
  * paginated, requires org admin and rejects project-scoped API keys, where this route admits any
  * member. To list your own projects, use `GET /api/v2/projects`.
  */
-@Deprecated("deprecated")
+@Deprecated(
+    "Use `client.organizations.users.queryProjects()`, which requires org admin; to list your own projects, use `client.projects.list()`"
+)
 class UserListProjectsParams
 private constructor(
     private val organizationId: String,
