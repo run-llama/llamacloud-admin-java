@@ -162,8 +162,8 @@ interface OrganizationServiceAsync {
 
     /**
      * Get usage for a specific organization. Pass ``include=offers`` to also compute upgrade-offer
-     * eligibility, and ``include=payment_failures`` to also list the plan's newest active payment
-     * failures.
+     * eligibility, ``include=payment_failures`` to also list the plan's newest active payment
+     * failures, and ``include=user_counts`` to also compute the organization's seat count.
      */
     fun getUsage(organizationId: String): CompletableFuture<UsageAndPlan> =
         getUsage(organizationId, OrganizationGetUsageParams.none())
