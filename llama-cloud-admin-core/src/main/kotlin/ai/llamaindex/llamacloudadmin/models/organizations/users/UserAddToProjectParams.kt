@@ -20,7 +20,9 @@ import kotlin.jvm.optionals.getOrNull
  * when they already hold a role on the project (change that grant with `PUT …/grants/{grant_id}`),
  * 404 for someone not yet in the organization (add them first), and 400 for your own access.
  */
-@Deprecated("deprecated")
+@Deprecated(
+    "Use `client.organizations.grants.create()` with an explicit role; it returns 409 if they already hold a project role (update that grant instead)"
+)
 class UserAddToProjectParams
 private constructor(
     private val organizationId: String,

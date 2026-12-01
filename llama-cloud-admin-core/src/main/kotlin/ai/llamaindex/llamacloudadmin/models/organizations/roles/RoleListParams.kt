@@ -15,7 +15,9 @@ import kotlin.jvm.optionals.getOrNull
  * Deprecated: use `GET /api/v2/roles`, which names each role per scope with its permissions. Grants
  * take role names, so no role id is needed.
  */
-@Deprecated("deprecated")
+@Deprecated(
+    "Use the top-level `client.roles.list()`; grants take role names, so no role id is needed"
+)
 class RoleListParams
 private constructor(
     private val organizationId: String?,

@@ -64,7 +64,9 @@ class UserServiceAsyncImpl internal constructor(private val clientOptions: Clien
         // put /api/v1/organizations/{organization_id}/users
         withRawResponse().add(params, requestOptions).thenApply { it.parse() }
 
-    @Deprecated("deprecated")
+    @Deprecated(
+        "Use `client.organizations.grants.create()` with an explicit role; it returns 409 if they already hold a project role (update that grant instead)"
+    )
     override fun addToProject(
         params: UserAddToProjectParams,
         requestOptions: RequestOptions,
@@ -72,7 +74,9 @@ class UserServiceAsyncImpl internal constructor(private val clientOptions: Clien
         // put /api/v1/organizations/{organization_id}/users/{user_id}/projects
         withRawResponse().addToProject(params, requestOptions).thenApply { it.parse() }
 
-    @Deprecated("deprecated")
+    @Deprecated(
+        "Use `client.organizations.grants.update()` for a role they hold, `grants.create()` on a scope where they hold none, or `users.setAccess()` to replace everything they hold, project roles included"
+    )
     override fun assignRole(
         params: UserAssignRoleParams,
         requestOptions: RequestOptions,
@@ -88,7 +92,9 @@ class UserServiceAsyncImpl internal constructor(private val clientOptions: Clien
         // get /api/v1/organizations/{organization_id}/users
         withRawResponse().listMembers(params, requestOptions).thenApply { it.parse() }
 
-    @Deprecated("deprecated")
+    @Deprecated(
+        "Use `client.organizations.users.queryProjects()`, which requires org admin; to list your own projects, use `client.projects.list()`"
+    )
     override fun listProjects(
         params: UserListProjectsParams,
         requestOptions: RequestOptions,
@@ -103,7 +109,9 @@ class UserServiceAsyncImpl internal constructor(private val clientOptions: Clien
         // get /api/v2/organizations/{organization_id}/users/{user_id}/projects
         withRawResponse().queryProjects(params, requestOptions).thenApply { it.parse() }
 
-    @Deprecated("deprecated")
+    @Deprecated(
+        "Find the grant with `client.organizations.grants.list()`, then call `grants.delete()`; deleting a member's last grant returns 409 (remove the member instead)"
+    )
     override fun removeFromProject(
         params: UserRemoveFromProjectParams,
         requestOptions: RequestOptions,
@@ -202,7 +210,9 @@ class UserServiceAsyncImpl internal constructor(private val clientOptions: Clien
         private val addToProjectHandler: Handler<UserAddToProjectResponse> =
             jsonHandler<UserAddToProjectResponse>(clientOptions.jsonMapper)
 
-        @Deprecated("deprecated")
+        @Deprecated(
+            "Use `client.organizations.grants.create()` with an explicit role; it returns 409 if they already hold a project role (update that grant instead)"
+        )
         override fun addToProject(
             params: UserAddToProjectParams,
             requestOptions: RequestOptions,
@@ -245,7 +255,9 @@ class UserServiceAsyncImpl internal constructor(private val clientOptions: Clien
         private val assignRoleHandler: Handler<UserOrganizationRole> =
             jsonHandler<UserOrganizationRole>(clientOptions.jsonMapper)
 
-        @Deprecated("deprecated")
+        @Deprecated(
+            "Use `client.organizations.grants.update()` for a role they hold, `grants.create()` on a scope where they hold none, or `users.setAccess()` to replace everything they hold, project roles included"
+        )
         override fun assignRole(
             params: UserAssignRoleParams,
             requestOptions: RequestOptions,
@@ -321,7 +333,9 @@ class UserServiceAsyncImpl internal constructor(private val clientOptions: Clien
         private val listProjectsHandler: Handler<List<UserListProjectsResponse>> =
             jsonHandler<List<UserListProjectsResponse>>(clientOptions.jsonMapper)
 
-        @Deprecated("deprecated")
+        @Deprecated(
+            "Use `client.organizations.users.queryProjects()`, which requires org admin; to list your own projects, use `client.projects.list()`"
+        )
         override fun listProjects(
             params: UserListProjectsParams,
             requestOptions: RequestOptions,
@@ -412,7 +426,9 @@ class UserServiceAsyncImpl internal constructor(private val clientOptions: Clien
         private val removeFromProjectHandler: Handler<UserRemoveFromProjectResponse> =
             jsonHandler<UserRemoveFromProjectResponse>(clientOptions.jsonMapper)
 
-        @Deprecated("deprecated")
+        @Deprecated(
+            "Find the grant with `client.organizations.grants.list()`, then call `grants.delete()`; deleting a member's last grant returns 409 (remove the member instead)"
+        )
         override fun removeFromProject(
             params: UserRemoveFromProjectParams,
             requestOptions: RequestOptions,
