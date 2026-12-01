@@ -4208,6 +4208,9 @@ private constructor(
             proUpgradeOfferEligible.getOptional("pro_upgrade_offer_eligible")
 
         /**
+         * Distinct users and pending invites with access to the organization. Only computed when
+         * requested with include=user_counts.
+         *
          * @throws LlamaCloudAdminInvalidDataException if the JSON field has an unexpected type
          *   (e.g. if the server responded with an unexpected value).
          */
@@ -4401,6 +4404,10 @@ private constructor(
                 this.proUpgradeOfferEligible = proUpgradeOfferEligible
             }
 
+            /**
+             * Distinct users and pending invites with access to the organization. Only computed
+             * when requested with include=user_counts.
+             */
             fun totalUsers(totalUsers: Long) = totalUsers(JsonField.of(totalUsers))
 
             /**
