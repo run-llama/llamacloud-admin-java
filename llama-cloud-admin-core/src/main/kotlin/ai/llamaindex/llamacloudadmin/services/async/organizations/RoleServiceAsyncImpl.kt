@@ -33,7 +33,9 @@ class RoleServiceAsyncImpl internal constructor(private val clientOptions: Clien
     override fun withOptions(modifier: Consumer<ClientOptions.Builder>): RoleServiceAsync =
         RoleServiceAsyncImpl(clientOptions.toBuilder().apply(modifier::accept).build())
 
-    @Deprecated("deprecated")
+    @Deprecated(
+        "Use the top-level `client.roles.list()`; grants take role names, so no role id is needed"
+    )
     override fun list(
         params: RoleListParams,
         requestOptions: RequestOptions,
@@ -57,7 +59,9 @@ class RoleServiceAsyncImpl internal constructor(private val clientOptions: Clien
         private val listHandler: Handler<List<Role>> =
             jsonHandler<List<Role>>(clientOptions.jsonMapper)
 
-        @Deprecated("deprecated")
+        @Deprecated(
+            "Use the top-level `client.roles.list()`; grants take role names, so no role id is needed"
+        )
         override fun list(
             params: RoleListParams,
             requestOptions: RequestOptions,

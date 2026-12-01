@@ -32,7 +32,9 @@ import kotlin.jvm.optionals.getOrNull
  * only `admin` and `viewer_v2`, and return 404 for someone with no access to the organization yet
  * (add them first).
  */
-@Deprecated("deprecated")
+@Deprecated(
+    "Use `client.organizations.grants.update()` for a role they hold, `grants.create()` on a scope where they hold none, or `users.setAccess()` to replace everything they hold, project roles included"
+)
 class UserAssignRoleParams
 private constructor(
     private val pathOrganizationId: String?,

@@ -8,6 +8,7 @@ import ai.llamaindex.llamacloudadmin.models.organizations.users.UserAddToProject
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserAssignRoleParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserDeleteParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserListProjectsParams
+import ai.llamaindex.llamacloudadmin.models.organizations.users.UserQueryProjectsParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserRemoveFromProjectParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserSetAccessParams
 import org.junit.jupiter.api.Disabled
@@ -119,6 +120,23 @@ internal class UserServiceTest {
             )
 
         response.forEach { it.validate() }
+    }
+
+    @Disabled("Mock server tests are disabled")
+    @Test
+    fun queryProjects() {
+        val client = LlamaCloudAdminOkHttpClient.builder().apiKey("My API Key").build()
+        val userService = client.organizations().users()
+
+        val page =
+            userService.queryProjects(
+                UserQueryProjectsParams.builder()
+                    .organizationId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                    .userId("user_id")
+                    .build()
+            )
+
+        page.response().validate()
     }
 
     @Disabled("Mock server tests are disabled")

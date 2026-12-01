@@ -16,8 +16,8 @@ import kotlin.jvm.optionals.getOrNull
 
 /**
  * Get usage for a specific organization. Pass ``include=offers`` to also compute upgrade-offer
- * eligibility, and ``include=payment_failures`` to also list the plan's newest active payment
- * failures.
+ * eligibility, ``include=payment_failures`` to also list the plan's newest active payment failures,
+ * and ``include=user_counts`` to also compute the organization's seat count.
  */
 class OrganizationGetUsageParams
 private constructor(
@@ -257,6 +257,8 @@ private constructor(
 
             @JvmField val PAYMENT_FAILURES = of("payment_failures")
 
+            @JvmField val USER_COUNTS = of("user_counts")
+
             @JvmStatic fun of(value: String) = Include(JsonField.of(value))
         }
 
@@ -264,6 +266,7 @@ private constructor(
         enum class Known {
             OFFERS,
             PAYMENT_FAILURES,
+            USER_COUNTS,
         }
 
         /**
@@ -278,6 +281,7 @@ private constructor(
         enum class Value {
             OFFERS,
             PAYMENT_FAILURES,
+            USER_COUNTS,
             /** An enum member indicating that [Include] was instantiated with an unknown value. */
             _UNKNOWN,
         }
@@ -293,6 +297,7 @@ private constructor(
             when (this) {
                 OFFERS -> Value.OFFERS
                 PAYMENT_FAILURES -> Value.PAYMENT_FAILURES
+                USER_COUNTS -> Value.USER_COUNTS
                 else -> Value._UNKNOWN
             }
 
@@ -309,6 +314,7 @@ private constructor(
             when (this) {
                 OFFERS -> Known.OFFERS
                 PAYMENT_FAILURES -> Known.PAYMENT_FAILURES
+                USER_COUNTS -> Known.USER_COUNTS
                 else -> throw LlamaCloudAdminInvalidDataException("Unknown Include: $value")
             }
 

@@ -17,6 +17,8 @@ import ai.llamaindex.llamacloudadmin.models.organizations.users.UserDeleteParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserListMembersParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserListProjectsParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserListProjectsResponse
+import ai.llamaindex.llamacloudadmin.models.organizations.users.UserQueryProjectsPage
+import ai.llamaindex.llamacloudadmin.models.organizations.users.UserQueryProjectsParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserRemoveFromProjectParams
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserRemoveFromProjectResponse
 import ai.llamaindex.llamacloudadmin.models.organizations.users.UserSetAccessParams
@@ -84,12 +86,16 @@ interface UserService {
      * …/grants/{grant_id}`), 404 for someone not yet in the organization (add them first), and 400
      * for your own access.
      */
-    @Deprecated("deprecated")
+    @Deprecated(
+        "Use `client.organizations.grants.create()` with an explicit role; it returns 409 if they already hold a project role (update that grant instead)"
+    )
     fun addToProject(userId: String, params: UserAddToProjectParams): UserAddToProjectResponse =
         addToProject(userId, params, RequestOptions.none())
 
     /** @see addToProject */
-    @Deprecated("deprecated")
+    @Deprecated(
+        "Use `client.organizations.grants.create()` with an explicit role; it returns 409 if they already hold a project role (update that grant instead)"
+    )
     fun addToProject(
         userId: String,
         params: UserAddToProjectParams,
@@ -98,12 +104,16 @@ interface UserService {
         addToProject(params.toBuilder().userId(userId).build(), requestOptions)
 
     /** @see addToProject */
-    @Deprecated("deprecated")
+    @Deprecated(
+        "Use `client.organizations.grants.create()` with an explicit role; it returns 409 if they already hold a project role (update that grant instead)"
+    )
     fun addToProject(params: UserAddToProjectParams): UserAddToProjectResponse =
         addToProject(params, RequestOptions.none())
 
     /** @see addToProject */
-    @Deprecated("deprecated")
+    @Deprecated(
+        "Use `client.organizations.grants.create()` with an explicit role; it returns 409 if they already hold a project role (update that grant instead)"
+    )
     fun addToProject(
         params: UserAddToProjectParams,
         requestOptions: RequestOptions = RequestOptions.none(),
@@ -119,12 +129,16 @@ interface UserService {
      * `project_ids` kept them. Both take only `admin` and `viewer_v2`, and return 404 for someone
      * with no access to the organization yet (add them first).
      */
-    @Deprecated("deprecated")
+    @Deprecated(
+        "Use `client.organizations.grants.update()` for a role they hold, `grants.create()` on a scope where they hold none, or `users.setAccess()` to replace everything they hold, project roles included"
+    )
     fun assignRole(pathOrganizationId: String, params: UserAssignRoleParams): UserOrganizationRole =
         assignRole(pathOrganizationId, params, RequestOptions.none())
 
     /** @see assignRole */
-    @Deprecated("deprecated")
+    @Deprecated(
+        "Use `client.organizations.grants.update()` for a role they hold, `grants.create()` on a scope where they hold none, or `users.setAccess()` to replace everything they hold, project roles included"
+    )
     fun assignRole(
         pathOrganizationId: String,
         params: UserAssignRoleParams,
@@ -136,12 +150,16 @@ interface UserService {
         )
 
     /** @see assignRole */
-    @Deprecated("deprecated")
+    @Deprecated(
+        "Use `client.organizations.grants.update()` for a role they hold, `grants.create()` on a scope where they hold none, or `users.setAccess()` to replace everything they hold, project roles included"
+    )
     fun assignRole(params: UserAssignRoleParams): UserOrganizationRole =
         assignRole(params, RequestOptions.none())
 
     /** @see assignRole */
-    @Deprecated("deprecated")
+    @Deprecated(
+        "Use `client.organizations.grants.update()` for a role they hold, `grants.create()` on a scope where they hold none, or `users.setAccess()` to replace everything they hold, project roles included"
+    )
     fun assignRole(
         params: UserAssignRoleParams,
         requestOptions: RequestOptions = RequestOptions.none(),
@@ -201,14 +219,18 @@ interface UserService {
      * is paginated, requires org admin and rejects project-scoped API keys, where this route admits
      * any member. To list your own projects, use `GET /api/v2/projects`.
      */
-    @Deprecated("deprecated")
+    @Deprecated(
+        "Use `client.organizations.users.queryProjects()`, which requires org admin; to list your own projects, use `client.projects.list()`"
+    )
     fun listProjects(
         userId: String,
         params: UserListProjectsParams,
     ): List<UserListProjectsResponse> = listProjects(userId, params, RequestOptions.none())
 
     /** @see listProjects */
-    @Deprecated("deprecated")
+    @Deprecated(
+        "Use `client.organizations.users.queryProjects()`, which requires org admin; to list your own projects, use `client.projects.list()`"
+    )
     fun listProjects(
         userId: String,
         params: UserListProjectsParams,
@@ -217,16 +239,47 @@ interface UserService {
         listProjects(params.toBuilder().userId(userId).build(), requestOptions)
 
     /** @see listProjects */
-    @Deprecated("deprecated")
+    @Deprecated(
+        "Use `client.organizations.users.queryProjects()`, which requires org admin; to list your own projects, use `client.projects.list()`"
+    )
     fun listProjects(params: UserListProjectsParams): List<UserListProjectsResponse> =
         listProjects(params, RequestOptions.none())
 
     /** @see listProjects */
-    @Deprecated("deprecated")
+    @Deprecated(
+        "Use `client.organizations.users.queryProjects()`, which requires org admin; to list your own projects, use `client.projects.list()`"
+    )
     fun listProjects(
         params: UserListProjectsParams,
         requestOptions: RequestOptions = RequestOptions.none(),
     ): List<UserListProjectsResponse>
+
+    /**
+     * List the projects a member of this organization can reach, newest first.
+     *
+     * Requires org admin, and rejects project-scoped API keys. To list your own projects, use `GET
+     * /api/v2/projects`.
+     */
+    fun queryProjects(userId: String, params: UserQueryProjectsParams): UserQueryProjectsPage =
+        queryProjects(userId, params, RequestOptions.none())
+
+    /** @see queryProjects */
+    fun queryProjects(
+        userId: String,
+        params: UserQueryProjectsParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): UserQueryProjectsPage =
+        queryProjects(params.toBuilder().userId(userId).build(), requestOptions)
+
+    /** @see queryProjects */
+    fun queryProjects(params: UserQueryProjectsParams): UserQueryProjectsPage =
+        queryProjects(params, RequestOptions.none())
+
+    /** @see queryProjects */
+    fun queryProjects(
+        params: UserQueryProjectsParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): UserQueryProjectsPage
 
     /**
      * Remove a user from a project.
@@ -236,14 +289,18 @@ interface UserService {
      * …/grants/{grant_id}`. Deleting a member's last grant returns 409 (remove the member instead),
      * and your own grant returns 400.
      */
-    @Deprecated("deprecated")
+    @Deprecated(
+        "Find the grant with `client.organizations.grants.list()`, then call `grants.delete()`; deleting a member's last grant returns 409 (remove the member instead)"
+    )
     fun removeFromProject(
         projectId: String,
         params: UserRemoveFromProjectParams,
     ): UserRemoveFromProjectResponse = removeFromProject(projectId, params, RequestOptions.none())
 
     /** @see removeFromProject */
-    @Deprecated("deprecated")
+    @Deprecated(
+        "Find the grant with `client.organizations.grants.list()`, then call `grants.delete()`; deleting a member's last grant returns 409 (remove the member instead)"
+    )
     fun removeFromProject(
         projectId: String,
         params: UserRemoveFromProjectParams,
@@ -252,12 +309,16 @@ interface UserService {
         removeFromProject(params.toBuilder().projectId(projectId).build(), requestOptions)
 
     /** @see removeFromProject */
-    @Deprecated("deprecated")
+    @Deprecated(
+        "Find the grant with `client.organizations.grants.list()`, then call `grants.delete()`; deleting a member's last grant returns 409 (remove the member instead)"
+    )
     fun removeFromProject(params: UserRemoveFromProjectParams): UserRemoveFromProjectResponse =
         removeFromProject(params, RequestOptions.none())
 
     /** @see removeFromProject */
-    @Deprecated("deprecated")
+    @Deprecated(
+        "Find the grant with `client.organizations.grants.list()`, then call `grants.delete()`; deleting a member's last grant returns 409 (remove the member instead)"
+    )
     fun removeFromProject(
         params: UserRemoveFromProjectParams,
         requestOptions: RequestOptions = RequestOptions.none(),
@@ -364,7 +425,9 @@ interface UserService {
          * /api/v1/organizations/{organization_id}/users/{user_id}/projects`, but is otherwise the
          * same as [UserService.addToProject].
          */
-        @Deprecated("deprecated")
+        @Deprecated(
+            "Use `client.organizations.grants.create()` with an explicit role; it returns 409 if they already hold a project role (update that grant instead)"
+        )
         @MustBeClosed
         fun addToProject(
             userId: String,
@@ -373,7 +436,9 @@ interface UserService {
             addToProject(userId, params, RequestOptions.none())
 
         /** @see addToProject */
-        @Deprecated("deprecated")
+        @Deprecated(
+            "Use `client.organizations.grants.create()` with an explicit role; it returns 409 if they already hold a project role (update that grant instead)"
+        )
         @MustBeClosed
         fun addToProject(
             userId: String,
@@ -383,14 +448,18 @@ interface UserService {
             addToProject(params.toBuilder().userId(userId).build(), requestOptions)
 
         /** @see addToProject */
-        @Deprecated("deprecated")
+        @Deprecated(
+            "Use `client.organizations.grants.create()` with an explicit role; it returns 409 if they already hold a project role (update that grant instead)"
+        )
         @MustBeClosed
         fun addToProject(
             params: UserAddToProjectParams
         ): HttpResponseFor<UserAddToProjectResponse> = addToProject(params, RequestOptions.none())
 
         /** @see addToProject */
-        @Deprecated("deprecated")
+        @Deprecated(
+            "Use `client.organizations.grants.create()` with an explicit role; it returns 409 if they already hold a project role (update that grant instead)"
+        )
         @MustBeClosed
         fun addToProject(
             params: UserAddToProjectParams,
@@ -402,7 +471,9 @@ interface UserService {
          * /api/v1/organizations/{organization_id}/users/roles`, but is otherwise the same as
          * [UserService.assignRole].
          */
-        @Deprecated("deprecated")
+        @Deprecated(
+            "Use `client.organizations.grants.update()` for a role they hold, `grants.create()` on a scope where they hold none, or `users.setAccess()` to replace everything they hold, project roles included"
+        )
         @MustBeClosed
         fun assignRole(
             pathOrganizationId: String,
@@ -411,7 +482,9 @@ interface UserService {
             assignRole(pathOrganizationId, params, RequestOptions.none())
 
         /** @see assignRole */
-        @Deprecated("deprecated")
+        @Deprecated(
+            "Use `client.organizations.grants.update()` for a role they hold, `grants.create()` on a scope where they hold none, or `users.setAccess()` to replace everything they hold, project roles included"
+        )
         @MustBeClosed
         fun assignRole(
             pathOrganizationId: String,
@@ -424,13 +497,17 @@ interface UserService {
             )
 
         /** @see assignRole */
-        @Deprecated("deprecated")
+        @Deprecated(
+            "Use `client.organizations.grants.update()` for a role they hold, `grants.create()` on a scope where they hold none, or `users.setAccess()` to replace everything they hold, project roles included"
+        )
         @MustBeClosed
         fun assignRole(params: UserAssignRoleParams): HttpResponseFor<UserOrganizationRole> =
             assignRole(params, RequestOptions.none())
 
         /** @see assignRole */
-        @Deprecated("deprecated")
+        @Deprecated(
+            "Use `client.organizations.grants.update()` for a role they hold, `grants.create()` on a scope where they hold none, or `users.setAccess()` to replace everything they hold, project roles included"
+        )
         @MustBeClosed
         fun assignRole(
             params: UserAssignRoleParams,
@@ -493,7 +570,9 @@ interface UserService {
          * /api/v1/organizations/{organization_id}/users/{user_id}/projects`, but is otherwise the
          * same as [UserService.listProjects].
          */
-        @Deprecated("deprecated")
+        @Deprecated(
+            "Use `client.organizations.users.queryProjects()`, which requires org admin; to list your own projects, use `client.projects.list()`"
+        )
         @MustBeClosed
         fun listProjects(
             userId: String,
@@ -502,7 +581,9 @@ interface UserService {
             listProjects(userId, params, RequestOptions.none())
 
         /** @see listProjects */
-        @Deprecated("deprecated")
+        @Deprecated(
+            "Use `client.organizations.users.queryProjects()`, which requires org admin; to list your own projects, use `client.projects.list()`"
+        )
         @MustBeClosed
         fun listProjects(
             userId: String,
@@ -512,7 +593,9 @@ interface UserService {
             listProjects(params.toBuilder().userId(userId).build(), requestOptions)
 
         /** @see listProjects */
-        @Deprecated("deprecated")
+        @Deprecated(
+            "Use `client.organizations.users.queryProjects()`, which requires org admin; to list your own projects, use `client.projects.list()`"
+        )
         @MustBeClosed
         fun listProjects(
             params: UserListProjectsParams
@@ -520,7 +603,9 @@ interface UserService {
             listProjects(params, RequestOptions.none())
 
         /** @see listProjects */
-        @Deprecated("deprecated")
+        @Deprecated(
+            "Use `client.organizations.users.queryProjects()`, which requires org admin; to list your own projects, use `client.projects.list()`"
+        )
         @MustBeClosed
         fun listProjects(
             params: UserListProjectsParams,
@@ -528,11 +613,46 @@ interface UserService {
         ): HttpResponseFor<List<UserListProjectsResponse>>
 
         /**
+         * Returns a raw HTTP response for `get
+         * /api/v2/organizations/{organization_id}/users/{user_id}/projects`, but is otherwise the
+         * same as [UserService.queryProjects].
+         */
+        @MustBeClosed
+        fun queryProjects(
+            userId: String,
+            params: UserQueryProjectsParams,
+        ): HttpResponseFor<UserQueryProjectsPage> =
+            queryProjects(userId, params, RequestOptions.none())
+
+        /** @see queryProjects */
+        @MustBeClosed
+        fun queryProjects(
+            userId: String,
+            params: UserQueryProjectsParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): HttpResponseFor<UserQueryProjectsPage> =
+            queryProjects(params.toBuilder().userId(userId).build(), requestOptions)
+
+        /** @see queryProjects */
+        @MustBeClosed
+        fun queryProjects(params: UserQueryProjectsParams): HttpResponseFor<UserQueryProjectsPage> =
+            queryProjects(params, RequestOptions.none())
+
+        /** @see queryProjects */
+        @MustBeClosed
+        fun queryProjects(
+            params: UserQueryProjectsParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): HttpResponseFor<UserQueryProjectsPage>
+
+        /**
          * Returns a raw HTTP response for `delete
          * /api/v1/organizations/{organization_id}/users/{user_id}/projects/{project_id}`, but is
          * otherwise the same as [UserService.removeFromProject].
          */
-        @Deprecated("deprecated")
+        @Deprecated(
+            "Find the grant with `client.organizations.grants.list()`, then call `grants.delete()`; deleting a member's last grant returns 409 (remove the member instead)"
+        )
         @MustBeClosed
         fun removeFromProject(
             projectId: String,
@@ -541,7 +661,9 @@ interface UserService {
             removeFromProject(projectId, params, RequestOptions.none())
 
         /** @see removeFromProject */
-        @Deprecated("deprecated")
+        @Deprecated(
+            "Find the grant with `client.organizations.grants.list()`, then call `grants.delete()`; deleting a member's last grant returns 409 (remove the member instead)"
+        )
         @MustBeClosed
         fun removeFromProject(
             projectId: String,
@@ -551,7 +673,9 @@ interface UserService {
             removeFromProject(params.toBuilder().projectId(projectId).build(), requestOptions)
 
         /** @see removeFromProject */
-        @Deprecated("deprecated")
+        @Deprecated(
+            "Find the grant with `client.organizations.grants.list()`, then call `grants.delete()`; deleting a member's last grant returns 409 (remove the member instead)"
+        )
         @MustBeClosed
         fun removeFromProject(
             params: UserRemoveFromProjectParams
@@ -559,7 +683,9 @@ interface UserService {
             removeFromProject(params, RequestOptions.none())
 
         /** @see removeFromProject */
-        @Deprecated("deprecated")
+        @Deprecated(
+            "Find the grant with `client.organizations.grants.list()`, then call `grants.delete()`; deleting a member's last grant returns 409 (remove the member instead)"
+        )
         @MustBeClosed
         fun removeFromProject(
             params: UserRemoveFromProjectParams,
