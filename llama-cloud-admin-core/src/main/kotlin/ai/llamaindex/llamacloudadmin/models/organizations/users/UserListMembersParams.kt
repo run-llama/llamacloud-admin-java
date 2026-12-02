@@ -10,7 +10,8 @@ import java.util.Optional
 import kotlin.jvm.optionals.getOrNull
 
 /**
- * Get all users in an organization.
+ * Get all users in an organization. Requires a role on the organization, and rejects project-scoped
+ * API keys.
  *
  * Deprecated: use `GET /api/v2/organizations/{organization_id}/users`, which is paginated. This one
  * collapses grants to members in memory after reading up to 10,000 of them, so a large organization
