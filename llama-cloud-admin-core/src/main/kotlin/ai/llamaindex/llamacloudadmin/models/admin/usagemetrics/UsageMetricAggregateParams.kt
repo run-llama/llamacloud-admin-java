@@ -330,6 +330,8 @@ private constructor(
 
             @JvmField val CONFIDENCE_SCORE_HIGH = of("confidence_score_high")
 
+            @JvmField val CUSTOM_PROMPT_PAGES = of("custom_prompt_pages")
+
             @JvmField val DIRECTORY_COUNT_SNAPSHOT = of("directory_count_snapshot")
 
             @JvmField val DIRECTORY_FILE_COUNT_SNAPSHOT = of("directory_file_count_snapshot")
@@ -391,6 +393,7 @@ private constructor(
             CHART_PARSING_PLUS,
             CHAT_MESSAGE_SENT,
             CONFIDENCE_SCORE_HIGH,
+            CUSTOM_PROMPT_PAGES,
             DIRECTORY_COUNT_SNAPSHOT,
             DIRECTORY_FILE_COUNT_SNAPSHOT,
             DIRECTORY_FILES_EXPORTED,
@@ -434,6 +437,7 @@ private constructor(
             CHART_PARSING_PLUS,
             CHAT_MESSAGE_SENT,
             CONFIDENCE_SCORE_HIGH,
+            CUSTOM_PROMPT_PAGES,
             DIRECTORY_COUNT_SNAPSHOT,
             DIRECTORY_FILE_COUNT_SNAPSHOT,
             DIRECTORY_FILES_EXPORTED,
@@ -480,6 +484,7 @@ private constructor(
                 CHART_PARSING_PLUS -> Value.CHART_PARSING_PLUS
                 CHAT_MESSAGE_SENT -> Value.CHAT_MESSAGE_SENT
                 CONFIDENCE_SCORE_HIGH -> Value.CONFIDENCE_SCORE_HIGH
+                CUSTOM_PROMPT_PAGES -> Value.CUSTOM_PROMPT_PAGES
                 DIRECTORY_COUNT_SNAPSHOT -> Value.DIRECTORY_COUNT_SNAPSHOT
                 DIRECTORY_FILE_COUNT_SNAPSHOT -> Value.DIRECTORY_FILE_COUNT_SNAPSHOT
                 DIRECTORY_FILES_EXPORTED -> Value.DIRECTORY_FILES_EXPORTED
@@ -525,6 +530,7 @@ private constructor(
                 CHART_PARSING_PLUS -> Known.CHART_PARSING_PLUS
                 CHAT_MESSAGE_SENT -> Known.CHAT_MESSAGE_SENT
                 CONFIDENCE_SCORE_HIGH -> Known.CONFIDENCE_SCORE_HIGH
+                CUSTOM_PROMPT_PAGES -> Known.CUSTOM_PROMPT_PAGES
                 DIRECTORY_COUNT_SNAPSHOT -> Known.DIRECTORY_COUNT_SNAPSHOT
                 DIRECTORY_FILE_COUNT_SNAPSHOT -> Known.DIRECTORY_FILE_COUNT_SNAPSHOT
                 DIRECTORY_FILES_EXPORTED -> Known.DIRECTORY_FILES_EXPORTED
