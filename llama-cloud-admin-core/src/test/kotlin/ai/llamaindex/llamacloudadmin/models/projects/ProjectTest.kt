@@ -18,6 +18,7 @@ internal class ProjectTest {
                 .name("name")
                 .organizationId("organization_id")
                 .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
+                .externalId("external_id")
                 .isDefault(true)
                 .updatedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .build()
@@ -26,6 +27,7 @@ internal class ProjectTest {
         assertThat(project.name()).isEqualTo("name")
         assertThat(project.organizationId()).isEqualTo("organization_id")
         assertThat(project.createdAt()).contains(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
+        assertThat(project.externalId()).contains("external_id")
         assertThat(project.isDefault()).contains(true)
         assertThat(project.updatedAt()).contains(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
     }
@@ -39,6 +41,7 @@ internal class ProjectTest {
                 .name("name")
                 .organizationId("organization_id")
                 .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
+                .externalId("external_id")
                 .isDefault(true)
                 .updatedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .build()
