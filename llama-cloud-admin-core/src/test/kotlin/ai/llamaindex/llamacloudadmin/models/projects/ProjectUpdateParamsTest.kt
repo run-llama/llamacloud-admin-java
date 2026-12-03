@@ -14,6 +14,7 @@ internal class ProjectUpdateParamsTest {
             .projectId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
             .organizationId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
             .name("x")
+            .externalId("external_id")
             .build()
     }
 
@@ -37,6 +38,7 @@ internal class ProjectUpdateParamsTest {
                 .projectId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                 .organizationId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                 .name("x")
+                .externalId("external_id")
                 .build()
 
         val queryParams = params._queryParams()
@@ -69,11 +71,13 @@ internal class ProjectUpdateParamsTest {
                 .projectId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                 .organizationId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                 .name("x")
+                .externalId("external_id")
                 .build()
 
         val body = params._body()
 
         assertThat(body.name()).isEqualTo("x")
+        assertThat(body.externalId()).contains("external_id")
     }
 
     @Test
