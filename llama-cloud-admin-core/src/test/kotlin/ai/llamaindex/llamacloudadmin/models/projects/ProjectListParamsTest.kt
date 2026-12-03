@@ -11,6 +11,7 @@ internal class ProjectListParamsTest {
     @Test
     fun create() {
         ProjectListParams.builder()
+            .externalId("external_id")
             .name("name")
             .organizationId("organization_id")
             .pageSize(1L)
@@ -22,6 +23,7 @@ internal class ProjectListParamsTest {
     fun queryParams() {
         val params =
             ProjectListParams.builder()
+                .externalId("external_id")
                 .name("name")
                 .organizationId("organization_id")
                 .pageSize(1L)
@@ -33,6 +35,7 @@ internal class ProjectListParamsTest {
         assertThat(queryParams)
             .isEqualTo(
                 QueryParams.builder()
+                    .put("external_id", "external_id")
                     .put("name", "name")
                     .put("organization_id", "organization_id")
                     .put("page_size", "1")

@@ -23,6 +23,7 @@ internal class ProjectServiceTest {
                 ProjectCreateParams.builder()
                     .organizationId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                     .name("x")
+                    .externalId("external_id")
                     .build()
             )
 
@@ -41,6 +42,7 @@ internal class ProjectServiceTest {
                     .projectId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                     .organizationId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                     .name("x")
+                    .externalId("external_id")
                     .build()
             )
 
