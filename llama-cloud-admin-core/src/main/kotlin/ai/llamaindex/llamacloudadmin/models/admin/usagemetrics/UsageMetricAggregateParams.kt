@@ -382,6 +382,12 @@ private constructor(
 
             @JvmField val STORED_FILE_MB = of("stored_file_mb")
 
+            @JvmField val SYNTH_DATA_ANCHOR_TEMPLATES = of("synth_data_anchor_templates")
+
+            @JvmField val SYNTH_DATA_DESIGN_VARIANTS = of("synth_data_design_variants")
+
+            @JvmField val SYNTH_DATA_PAGES_GENERATED = of("synth_data_pages_generated")
+
             @JvmStatic fun of(value: String) = EventType(JsonField.of(value))
         }
 
@@ -419,6 +425,9 @@ private constructor(
             SPREADSHEET_REGIONS_EXTRACTED,
             STORED_FILE_COUNT,
             STORED_FILE_MB,
+            SYNTH_DATA_ANCHOR_TEMPLATES,
+            SYNTH_DATA_DESIGN_VARIANTS,
+            SYNTH_DATA_PAGES_GENERATED,
         }
 
         /**
@@ -463,6 +472,9 @@ private constructor(
             SPREADSHEET_REGIONS_EXTRACTED,
             STORED_FILE_COUNT,
             STORED_FILE_MB,
+            SYNTH_DATA_ANCHOR_TEMPLATES,
+            SYNTH_DATA_DESIGN_VARIANTS,
+            SYNTH_DATA_PAGES_GENERATED,
             /**
              * An enum member indicating that [EventType] was instantiated with an unknown value.
              */
@@ -510,6 +522,9 @@ private constructor(
                 SPREADSHEET_REGIONS_EXTRACTED -> Value.SPREADSHEET_REGIONS_EXTRACTED
                 STORED_FILE_COUNT -> Value.STORED_FILE_COUNT
                 STORED_FILE_MB -> Value.STORED_FILE_MB
+                SYNTH_DATA_ANCHOR_TEMPLATES -> Value.SYNTH_DATA_ANCHOR_TEMPLATES
+                SYNTH_DATA_DESIGN_VARIANTS -> Value.SYNTH_DATA_DESIGN_VARIANTS
+                SYNTH_DATA_PAGES_GENERATED -> Value.SYNTH_DATA_PAGES_GENERATED
                 else -> Value._UNKNOWN
             }
 
@@ -556,6 +571,9 @@ private constructor(
                 SPREADSHEET_REGIONS_EXTRACTED -> Known.SPREADSHEET_REGIONS_EXTRACTED
                 STORED_FILE_COUNT -> Known.STORED_FILE_COUNT
                 STORED_FILE_MB -> Known.STORED_FILE_MB
+                SYNTH_DATA_ANCHOR_TEMPLATES -> Known.SYNTH_DATA_ANCHOR_TEMPLATES
+                SYNTH_DATA_DESIGN_VARIANTS -> Known.SYNTH_DATA_DESIGN_VARIANTS
+                SYNTH_DATA_PAGES_GENERATED -> Known.SYNTH_DATA_PAGES_GENERATED
                 else -> throw LlamaCloudAdminInvalidDataException("Unknown EventType: $value")
             }
 
