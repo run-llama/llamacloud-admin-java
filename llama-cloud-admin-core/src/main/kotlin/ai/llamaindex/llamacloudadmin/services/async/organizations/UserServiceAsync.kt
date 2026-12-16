@@ -354,7 +354,9 @@ interface UserServiceAsync {
     /**
      * Set every role a member holds in the organization, replacing the ones they hold now.
      *
-     * The changes apply together or not at all. Returns the member's grants afterwards.
+     * The changes apply together or not at all. Returns the member's grants afterwards. Needs the
+     * `admin` role on the organization: other members get 404, as if it didn't exist, and a
+     * project-scoped API key gets 403.
      */
     fun setAccess(userId: String, params: UserSetAccessParams): CompletableFuture<MemberAccess> =
         setAccess(userId, params, RequestOptions.none())
