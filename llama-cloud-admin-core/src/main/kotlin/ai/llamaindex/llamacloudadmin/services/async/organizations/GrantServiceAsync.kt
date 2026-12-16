@@ -33,6 +33,8 @@ interface GrantServiceAsync {
      * Grant a member a role on the organization or one of its projects.
      *
      * Returns 409 when the member already holds a role at that scope; change that grant instead.
+     * Needs the `admin` role on the organization: other members get 404, as if it didn't exist, and
+     * a project-scoped API key gets 403.
      */
     fun create(organizationId: String, params: GrantCreateParams): CompletableFuture<Grant> =
         create(organizationId, params, RequestOptions.none())
@@ -55,7 +57,12 @@ interface GrantServiceAsync {
         requestOptions: RequestOptions = RequestOptions.none(),
     ): CompletableFuture<Grant>
 
-    /** Change the role a grant holds. */
+    /**
+     * Change the role a grant holds.
+     *
+     * Needs the `admin` role on the organization: other members get 404, as if it didn't exist, and
+     * a project-scoped API key gets 403.
+     */
     fun update(grantId: String, params: GrantUpdateParams): CompletableFuture<Grant> =
         update(grantId, params, RequestOptions.none())
 
@@ -121,7 +128,8 @@ interface GrantServiceAsync {
      * Delete a grant.
      *
      * Returns 409 when it is the member's last grant in the organization; remove the member
-     * instead.
+     * instead. Needs the `admin` role on the organization: other members get 404, as if it didn't
+     * exist, and a project-scoped API key gets 403.
      */
     fun delete(grantId: String, params: GrantDeleteParams): CompletableFuture<Void?> =
         delete(grantId, params, RequestOptions.none())
