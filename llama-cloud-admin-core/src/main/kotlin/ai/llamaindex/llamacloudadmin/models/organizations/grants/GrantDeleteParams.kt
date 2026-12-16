@@ -16,6 +16,8 @@ import kotlin.jvm.optionals.getOrNull
  * Delete a grant.
  *
  * Returns 409 when it is the member's last grant in the organization; remove the member instead.
+ * Needs the `admin` role on the organization: other members get 404, as if it didn't exist, and a
+ * project-scoped API key gets 403.
  */
 class GrantDeleteParams
 private constructor(

@@ -35,7 +35,7 @@ private constructor(
     ) : this(grants, userId, mutableMapOf())
 
     /**
-     * The member's grants, newest first.
+     * The member's grants, newest first: one per role in the request, so at most 1001.
      *
      * @throws LlamaCloudAdminInvalidDataException if the JSON field has an unexpected type or is
      *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
@@ -104,7 +104,7 @@ private constructor(
             additionalProperties = memberAccess.additionalProperties.toMutableMap()
         }
 
-        /** The member's grants, newest first. */
+        /** The member's grants, newest first: one per role in the request, so at most 1001. */
         fun grants(grants: List<Grant>) = grants(JsonField.of(grants))
 
         /**
