@@ -24,7 +24,9 @@ import kotlin.jvm.optionals.getOrNull
 /**
  * Grant a member a role on the organization or one of its projects.
  *
- * Returns 409 when the member already holds a role at that scope; change that grant instead.
+ * Returns 409 when the member already holds a role at that scope; change that grant instead. Needs
+ * the `admin` role on the organization: other members get 404, as if it didn't exist, and a
+ * project-scoped API key gets 403.
  */
 class GrantCreateParams
 private constructor(

@@ -21,7 +21,12 @@ import java.util.Objects
 import java.util.Optional
 import kotlin.jvm.optionals.getOrNull
 
-/** Change the role a grant holds. */
+/**
+ * Change the role a grant holds.
+ *
+ * Needs the `admin` role on the organization: other members get 404, as if it didn't exist, and a
+ * project-scoped API key gets 403.
+ */
 class GrantUpdateParams
 private constructor(
     private val organizationId: String,
