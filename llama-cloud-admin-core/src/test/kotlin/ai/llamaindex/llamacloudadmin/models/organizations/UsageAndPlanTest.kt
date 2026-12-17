@@ -16,6 +16,7 @@ internal class UsageAndPlanTest {
             UsageAndPlan.builder()
                 .plan(
                     UsageAndPlan.Plan.builder()
+                        .canViewStatistics(true)
                         .limits(
                             UsageAndPlan.Plan.Limits.builder()
                                 .allowPayAsYouGo(true)
@@ -107,6 +108,7 @@ internal class UsageAndPlanTest {
         assertThat(usageAndPlan.plan())
             .isEqualTo(
                 UsageAndPlan.Plan.builder()
+                    .canViewStatistics(true)
                     .limits(
                         UsageAndPlan.Plan.Limits.builder()
                             .allowPayAsYouGo(true)
@@ -203,6 +205,7 @@ internal class UsageAndPlanTest {
             UsageAndPlan.builder()
                 .plan(
                     UsageAndPlan.Plan.builder()
+                        .canViewStatistics(true)
                         .limits(
                             UsageAndPlan.Plan.Limits.builder()
                                 .allowPayAsYouGo(true)
