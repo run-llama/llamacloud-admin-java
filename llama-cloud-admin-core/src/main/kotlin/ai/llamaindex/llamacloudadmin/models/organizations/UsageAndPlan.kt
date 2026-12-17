@@ -205,6 +205,7 @@ private constructor(
     class Plan
     @JsonCreator(mode = JsonCreator.Mode.DISABLED)
     private constructor(
+        private val canViewStatistics: JsonField<Boolean>,
         private val limits: JsonField<Limits>,
         private val name: JsonField<Name>,
         private val planFrequency: JsonField<PlanFrequency>,
@@ -223,6 +224,9 @@ private constructor(
 
         @JsonCreator
         private constructor(
+            @JsonProperty("can_view_statistics")
+            @ExcludeMissing
+            canViewStatistics: JsonField<Boolean> = JsonMissing.of(),
             @JsonProperty("limits") @ExcludeMissing limits: JsonField<Limits> = JsonMissing.of(),
             @JsonProperty("name") @ExcludeMissing name: JsonField<Name> = JsonMissing.of(),
             @JsonProperty("plan_frequency")
@@ -257,6 +261,7 @@ private constructor(
             @ExcludeMissing
             startingOn: JsonField<OffsetDateTime> = JsonMissing.of(),
         ) : this(
+            canViewStatistics,
             limits,
             name,
             planFrequency,
@@ -272,6 +277,16 @@ private constructor(
             startingOn,
             mutableMapOf(),
         )
+
+        /**
+         * Whether this plan tier may access the organization Statistics dashboard. Mirrors the
+         * backend statistics_plans() allow-list so the frontend does not duplicate the plan set.
+         *
+         * @throws LlamaCloudAdminInvalidDataException if the JSON field has an unexpected type or
+         *   is unexpectedly missing or null (e.g. if the server responded with an unexpected
+         *   value).
+         */
+        fun canViewStatistics(): Boolean = canViewStatistics.getRequired("can_view_statistics")
 
         /**
          * @throws LlamaCloudAdminInvalidDataException if the JSON field has an unexpected type or
@@ -378,6 +393,16 @@ private constructor(
          *   (e.g. if the server responded with an unexpected value).
          */
         fun startingOn(): Optional<OffsetDateTime> = startingOn.getOptional("starting_on")
+
+        /**
+         * Returns the raw JSON value of [canViewStatistics].
+         *
+         * Unlike [canViewStatistics], this method doesn't throw if the JSON field has an unexpected
+         * type.
+         */
+        @JsonProperty("can_view_statistics")
+        @ExcludeMissing
+        fun _canViewStatistics(): JsonField<Boolean> = canViewStatistics
 
         /**
          * Returns the raw JSON value of [limits].
@@ -517,6 +542,7 @@ private constructor(
              *
              * The following fields are required:
              * ```java
+             * .canViewStatistics()
              * .limits()
              * .name()
              * .planFrequency()
@@ -528,6 +554,7 @@ private constructor(
         /** A builder for [Plan]. */
         class Builder internal constructor() {
 
+            private var canViewStatistics: JsonField<Boolean>? = null
             private var limits: JsonField<Limits>? = null
             private var name: JsonField<Name>? = null
             private var planFrequency: JsonField<PlanFrequency>? = null
@@ -545,6 +572,7 @@ private constructor(
 
             @JvmSynthetic
             internal fun from(plan: Plan) = apply {
+                canViewStatistics = plan.canViewStatistics
                 limits = plan.limits
                 name = plan.name
                 planFrequency = plan.planFrequency
@@ -559,6 +587,25 @@ private constructor(
                 recurringCredits = plan.recurringCredits.map { it.toMutableList() }
                 startingOn = plan.startingOn
                 additionalProperties = plan.additionalProperties.toMutableMap()
+            }
+
+            /**
+             * Whether this plan tier may access the organization Statistics dashboard. Mirrors the
+             * backend statistics_plans() allow-list so the frontend does not duplicate the plan
+             * set.
+             */
+            fun canViewStatistics(canViewStatistics: Boolean) =
+                canViewStatistics(JsonField.of(canViewStatistics))
+
+            /**
+             * Sets [Builder.canViewStatistics] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.canViewStatistics] with a well-typed [Boolean] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun canViewStatistics(canViewStatistics: JsonField<Boolean>) = apply {
+                this.canViewStatistics = canViewStatistics
             }
 
             fun limits(limits: Limits) = limits(JsonField.of(limits))
@@ -843,6 +890,7 @@ private constructor(
              *
              * The following fields are required:
              * ```java
+             * .canViewStatistics()
              * .limits()
              * .name()
              * .planFrequency()
@@ -852,6 +900,7 @@ private constructor(
              */
             fun build(): Plan =
                 Plan(
+                    checkRequired("canViewStatistics", canViewStatistics),
                     checkRequired("limits", limits),
                     checkRequired("name", name),
                     checkRequired("planFrequency", planFrequency),
@@ -885,6 +934,7 @@ private constructor(
                 return@apply
             }
 
+            canViewStatistics()
             limits().validate()
             name().validate()
             planFrequency().validate()
@@ -917,7 +967,8 @@ private constructor(
          */
         @JvmSynthetic
         internal fun validity(): Int =
-            (limits.asKnown().getOrNull()?.validity() ?: 0) +
+            (if (canViewStatistics.asKnown().isPresent) 1 else 0) +
+                (limits.asKnown().getOrNull()?.validity() ?: 0) +
                 (name.asKnown().getOrNull()?.validity() ?: 0) +
                 (planFrequency.asKnown().getOrNull()?.validity() ?: 0) +
                 (if (id.asKnown().isPresent) 1 else 0) +
@@ -4098,6 +4149,7 @@ private constructor(
             }
 
             return other is Plan &&
+                canViewStatistics == other.canViewStatistics &&
                 limits == other.limits &&
                 name == other.name &&
                 planFrequency == other.planFrequency &&
@@ -4116,6 +4168,7 @@ private constructor(
 
         private val hashCode: Int by lazy {
             Objects.hash(
+                canViewStatistics,
                 limits,
                 name,
                 planFrequency,
@@ -4136,7 +4189,7 @@ private constructor(
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "Plan{limits=$limits, name=$name, planFrequency=$planFrequency, id=$id, creditPackRateUsdCentsPer1k=$creditPackRateUsdCentsPer1k, currentBillingPeriod=$currentBillingPeriod, endingBefore=$endingBefore, failureCount=$failureCount, isFallback=$isFallback, isPaymentFailed=$isPaymentFailed, paymentFailures=$paymentFailures, recurringCredits=$recurringCredits, startingOn=$startingOn, additionalProperties=$additionalProperties}"
+            "Plan{canViewStatistics=$canViewStatistics, limits=$limits, name=$name, planFrequency=$planFrequency, id=$id, creditPackRateUsdCentsPer1k=$creditPackRateUsdCentsPer1k, currentBillingPeriod=$currentBillingPeriod, endingBefore=$endingBefore, failureCount=$failureCount, isFallback=$isFallback, isPaymentFailed=$isPaymentFailed, paymentFailures=$paymentFailures, recurringCredits=$recurringCredits, startingOn=$startingOn, additionalProperties=$additionalProperties}"
     }
 
     /** Account usage totals shown alongside the plan. */
