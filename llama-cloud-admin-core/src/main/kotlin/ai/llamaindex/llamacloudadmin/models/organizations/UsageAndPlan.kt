@@ -3263,6 +3263,7 @@ private constructor(
         private constructor(
             private val failedAt: JsonField<OffsetDateTime>,
             private val invoiceId: JsonField<String>,
+            private val invoiceType: JsonField<InvoiceType>,
             private val additionalProperties: MutableMap<String, JsonValue>,
         ) {
 
@@ -3274,7 +3275,10 @@ private constructor(
                 @JsonProperty("invoice_id")
                 @ExcludeMissing
                 invoiceId: JsonField<String> = JsonMissing.of(),
-            ) : this(failedAt, invoiceId, mutableMapOf())
+                @JsonProperty("invoice_type")
+                @ExcludeMissing
+                invoiceType: JsonField<InvoiceType> = JsonMissing.of(),
+            ) : this(failedAt, invoiceId, invoiceType, mutableMapOf())
 
             /**
              * When the failure was recorded, in UTC
@@ -3292,6 +3296,15 @@ private constructor(
              *   (e.g. if the server responded with an unexpected value).
              */
             fun invoiceId(): Optional<String> = invoiceId.getOptional("invoice_id")
+
+            /**
+             * What the invoice bills: usage past the credit balance (`overage`), the plan's fee
+             * (`subscription`), or `unknown` when the record doesn't say.
+             *
+             * @throws LlamaCloudAdminInvalidDataException if the JSON field has an unexpected type
+             *   (e.g. if the server responded with an unexpected value).
+             */
+            fun invoiceType(): Optional<InvoiceType> = invoiceType.getOptional("invoice_type")
 
             /**
              * Returns the raw JSON value of [failedAt].
@@ -3312,6 +3325,16 @@ private constructor(
             @JsonProperty("invoice_id")
             @ExcludeMissing
             fun _invoiceId(): JsonField<String> = invoiceId
+
+            /**
+             * Returns the raw JSON value of [invoiceType].
+             *
+             * Unlike [invoiceType], this method doesn't throw if the JSON field has an unexpected
+             * type.
+             */
+            @JsonProperty("invoice_type")
+            @ExcludeMissing
+            fun _invoiceType(): JsonField<InvoiceType> = invoiceType
 
             @JsonAnySetter
             private fun putAdditionalProperty(key: String, value: JsonValue) {
@@ -3343,12 +3366,14 @@ private constructor(
 
                 private var failedAt: JsonField<OffsetDateTime>? = null
                 private var invoiceId: JsonField<String> = JsonMissing.of()
+                private var invoiceType: JsonField<InvoiceType> = JsonMissing.of()
                 private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
                 @JvmSynthetic
                 internal fun from(paymentFailure: PaymentFailure) = apply {
                     failedAt = paymentFailure.failedAt
                     invoiceId = paymentFailure.invoiceId
+                    invoiceType = paymentFailure.invoiceType
                     additionalProperties = paymentFailure.additionalProperties.toMutableMap()
                 }
 
@@ -3380,6 +3405,23 @@ private constructor(
                  * yet supported value.
                  */
                 fun invoiceId(invoiceId: JsonField<String>) = apply { this.invoiceId = invoiceId }
+
+                /**
+                 * What the invoice bills: usage past the credit balance (`overage`), the plan's fee
+                 * (`subscription`), or `unknown` when the record doesn't say.
+                 */
+                fun invoiceType(invoiceType: InvoiceType) = invoiceType(JsonField.of(invoiceType))
+
+                /**
+                 * Sets [Builder.invoiceType] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.invoiceType] with a well-typed [InvoiceType]
+                 * value instead. This method is primarily for setting the field to an undocumented
+                 * or not yet supported value.
+                 */
+                fun invoiceType(invoiceType: JsonField<InvoiceType>) = apply {
+                    this.invoiceType = invoiceType
+                }
 
                 fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
                     this.additionalProperties.clear()
@@ -3419,6 +3461,7 @@ private constructor(
                     PaymentFailure(
                         checkRequired("failedAt", failedAt),
                         invoiceId,
+                        invoiceType,
                         additionalProperties.toMutableMap(),
                     )
             }
@@ -3442,6 +3485,7 @@ private constructor(
 
                 failedAt()
                 invoiceId()
+                invoiceType().ifPresent { it.validate() }
                 validated = true
             }
 
@@ -3462,7 +3506,161 @@ private constructor(
             @JvmSynthetic
             internal fun validity(): Int =
                 (if (failedAt.asKnown().isPresent) 1 else 0) +
-                    (if (invoiceId.asKnown().isPresent) 1 else 0)
+                    (if (invoiceId.asKnown().isPresent) 1 else 0) +
+                    (invoiceType.asKnown().getOrNull()?.validity() ?: 0)
+
+            /**
+             * What the invoice bills: usage past the credit balance (`overage`), the plan's fee
+             * (`subscription`), or `unknown` when the record doesn't say.
+             */
+            class InvoiceType
+            @JsonCreator
+            private constructor(private val value: JsonField<String>) : Enum {
+
+                /**
+                 * Returns this class instance's raw value.
+                 *
+                 * This is usually only useful if this instance was deserialized from data that
+                 * doesn't match any known member, and you want to know that value. For example, if
+                 * the SDK is on an older version than the API, then the API may respond with new
+                 * members that the SDK is unaware of.
+                 */
+                @com.fasterxml.jackson.annotation.JsonValue fun _value(): JsonField<String> = value
+
+                companion object {
+
+                    @JvmField val OVERAGE = of("overage")
+
+                    @JvmField val SUBSCRIPTION = of("subscription")
+
+                    @JvmField val UNKNOWN = of("unknown")
+
+                    @JvmStatic fun of(value: String) = InvoiceType(JsonField.of(value))
+                }
+
+                /** An enum containing [InvoiceType]'s known values. */
+                enum class Known {
+                    OVERAGE,
+                    SUBSCRIPTION,
+                    UNKNOWN,
+                }
+
+                /**
+                 * An enum containing [InvoiceType]'s known values, as well as an [_UNKNOWN] member.
+                 *
+                 * An instance of [InvoiceType] can contain an unknown value in a couple of cases:
+                 * - It was deserialized from data that doesn't match any known member. For example,
+                 *   if the SDK is on an older version than the API, then the API may respond with
+                 *   new members that the SDK is unaware of.
+                 * - It was constructed with an arbitrary value using the [of] method.
+                 */
+                enum class Value {
+                    OVERAGE,
+                    SUBSCRIPTION,
+                    UNKNOWN,
+                    /**
+                     * An enum member indicating that [InvoiceType] was instantiated with an unknown
+                     * value.
+                     */
+                    _UNKNOWN,
+                }
+
+                /**
+                 * Returns an enum member corresponding to this class instance's value, or
+                 * [Value._UNKNOWN] if the class was instantiated with an unknown value.
+                 *
+                 * Use the [known] method instead if you're certain the value is always known or if
+                 * you want to throw for the unknown case.
+                 */
+                fun value(): Value =
+                    when (this) {
+                        OVERAGE -> Value.OVERAGE
+                        SUBSCRIPTION -> Value.SUBSCRIPTION
+                        UNKNOWN -> Value.UNKNOWN
+                        else -> Value._UNKNOWN
+                    }
+
+                /**
+                 * Returns an enum member corresponding to this class instance's value.
+                 *
+                 * Use the [value] method instead if you're uncertain the value is always known and
+                 * don't want to throw for the unknown case.
+                 *
+                 * @throws LlamaCloudAdminInvalidDataException if this class instance's value is a
+                 *   not a known member.
+                 */
+                fun known(): Known =
+                    when (this) {
+                        OVERAGE -> Known.OVERAGE
+                        SUBSCRIPTION -> Known.SUBSCRIPTION
+                        UNKNOWN -> Known.UNKNOWN
+                        else ->
+                            throw LlamaCloudAdminInvalidDataException("Unknown InvoiceType: $value")
+                    }
+
+                /**
+                 * Returns this class instance's primitive wire representation.
+                 *
+                 * This differs from the [toString] method because that method is primarily for
+                 * debugging and generally doesn't throw.
+                 *
+                 * @throws LlamaCloudAdminInvalidDataException if this class instance's value does
+                 *   not have the expected primitive type.
+                 */
+                fun asString(): String =
+                    _value().asString().orElseThrow {
+                        LlamaCloudAdminInvalidDataException("Value is not a String")
+                    }
+
+                private var validated: Boolean = false
+
+                /**
+                 * Validates that the types of all values in this object match their expected types
+                 * recursively.
+                 *
+                 * This method is _not_ forwards compatible with new types from the API for existing
+                 * fields.
+                 *
+                 * @throws LlamaCloudAdminInvalidDataException if any value type in this object
+                 *   doesn't match its expected type.
+                 */
+                fun validate(): InvoiceType = apply {
+                    if (validated) {
+                        return@apply
+                    }
+
+                    known()
+                    validated = true
+                }
+
+                fun isValid(): Boolean =
+                    try {
+                        validate()
+                        true
+                    } catch (e: LlamaCloudAdminInvalidDataException) {
+                        false
+                    }
+
+                /**
+                 * Returns a score indicating how many valid values are contained in this object
+                 * recursively.
+                 *
+                 * Used for best match union deserialization.
+                 */
+                @JvmSynthetic internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+                override fun equals(other: Any?): Boolean {
+                    if (this === other) {
+                        return true
+                    }
+
+                    return other is InvoiceType && value == other.value
+                }
+
+                override fun hashCode() = value.hashCode()
+
+                override fun toString() = value.toString()
+            }
 
             override fun equals(other: Any?): Boolean {
                 if (this === other) {
@@ -3472,17 +3670,18 @@ private constructor(
                 return other is PaymentFailure &&
                     failedAt == other.failedAt &&
                     invoiceId == other.invoiceId &&
+                    invoiceType == other.invoiceType &&
                     additionalProperties == other.additionalProperties
             }
 
             private val hashCode: Int by lazy {
-                Objects.hash(failedAt, invoiceId, additionalProperties)
+                Objects.hash(failedAt, invoiceId, invoiceType, additionalProperties)
             }
 
             override fun hashCode(): Int = hashCode
 
             override fun toString() =
-                "PaymentFailure{failedAt=$failedAt, invoiceId=$invoiceId, additionalProperties=$additionalProperties}"
+                "PaymentFailure{failedAt=$failedAt, invoiceId=$invoiceId, invoiceType=$invoiceType, additionalProperties=$additionalProperties}"
         }
 
         class RecurringCredit
