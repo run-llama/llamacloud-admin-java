@@ -66,6 +66,7 @@ internal class UsageAndPlanTest {
                             UsageAndPlan.Plan.PaymentFailure.builder()
                                 .failedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                 .invoiceId("invoice_id")
+                                .invoiceType(UsageAndPlan.Plan.PaymentFailure.InvoiceType.OVERAGE)
                                 .build()
                         )
                         .addRecurringCredit(
@@ -158,6 +159,7 @@ internal class UsageAndPlanTest {
                         UsageAndPlan.Plan.PaymentFailure.builder()
                             .failedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .invoiceId("invoice_id")
+                            .invoiceType(UsageAndPlan.Plan.PaymentFailure.InvoiceType.OVERAGE)
                             .build()
                     )
                     .addRecurringCredit(
@@ -255,6 +257,7 @@ internal class UsageAndPlanTest {
                             UsageAndPlan.Plan.PaymentFailure.builder()
                                 .failedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                 .invoiceId("invoice_id")
+                                .invoiceType(UsageAndPlan.Plan.PaymentFailure.InvoiceType.OVERAGE)
                                 .build()
                         )
                         .addRecurringCredit(
